@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the software and the accompanying article. Release metadata are provisional."
+message: "Please cite the software and the accompanying article. The Zenodo DOI is a provisional placeholder."
 type: software
 title: "A110861: even binary isodual codes of length 20"
 version: "v1.0"

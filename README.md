@@ -1,10 +1,11 @@
 # A110861: even binary isodual codes of length 20
 
-Carlo Corti · December 2026. Source, data and the provisional manuscript are
-available on the default branch of this public GitHub repository.
-The intended software release is `v1.0`; no release or release tag has been
-issued. The date in `CITATION.cff` is provisional. Zenodo synchronization and
-the archived release remain pending. No OEIS submission is implied.
+Carlo Corti · December 2026.
+Release [`v1.0`](https://github.com/carcorti/A110861/releases/tag/v1.0),
+published 2 December 2026, contains the source, data and provisional manuscript.
+The source archives for this tag provide the fixed GitHub package. Zenodo
+synchronization is enabled; confirmation of its deposited record and DOI is
+tracked separately. No OEIS submission is implied.
 
 A110861 counts coordinate-permutation classes of even binary linear codes of
 length `2n` that are isodual and are not self-dual. The canonical table covers
@@ -224,9 +225,11 @@ supplemental scripts are audit tools, not an independently reviewed producer.
 Public repository: https://github.com/carcorti/A110861 .
 Intended archive locator: https://doi.org/10.5281/zenodo.xxxxxxxx .
 The DOI is the author's literal provisional sentinel at both software and
-article level. It does not identify a deposited Zenodo record. The versioned
-manuscript preserves its pre-release preparation snapshot; this README records
-the current repository state. A later release requires the author's explicit
-authorization and confirmation that Zenodo synchronization is enabled for this
-repository. Verification of an actual tagged GitHub/Zenodo release remains
-pending; local validation alone does not establish a distributed-release check.
+article level; that string does not identify a deposited Zenodo record. The
+versioned manuscript preserves its preparation snapshot. This initial release
+retains the provisional TeX name and DOI sentinel; their later finalization
+requires the verified official locator and a separately authorized update.
+Actual GitHub and Zenodo downloads require separate release verification;
+local validation alone does not establish a distributed-release check. Every
+later release requires the author's explicit authorization and confirmation
+of enabled Zenodo synchronization for this repository and tag.
