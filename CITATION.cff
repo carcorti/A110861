@@ -1,34 +1,33 @@
 cff-version: 1.2.0
-message: "Please cite the software and the accompanying article. The Zenodo DOI is a provisional placeholder."
+message: Please cite the software and the accompanying article using the Zenodo release-series
+  DOI.
 type: software
-title: "A110861: even binary isodual codes of length 20"
-version: "v1.0"
+title: 'A110861: even binary isodual codes of length 20'
+version: v1.0.2
 date-released: 2026-12-02
 authors:
+- family-names: Corti
+  given-names: Carlo
+  email: carlo.corti@outlook.com
+abstract: C17 canonical augmentation for even binary isodual non-self-dual codes, giving A110861(10)
+  = 40290, with positive catalogs and bounded independent verification and analysis programs.
+keywords:
+- OEIS
+- A110861
+- binary codes
+- isodual codes
+- canonical augmentation
+license: MIT
+repository-code: https://github.com/carcorti/A110861
+url: https://doi.org/10.5281/zenodo.24757939
+doi: 10.5281/zenodo.24757939
+preferred-citation:
+  type: article
+  title: 'Even binary isodual codes of length 20: a computational extension of A110861'
+  authors:
   - family-names: Corti
     given-names: Carlo
     email: carlo.corti@outlook.com
-abstract: >-
-  C17 canonical augmentation for even binary isodual non-self-dual codes,
-  giving A110861(10) = 40290, with positive catalogs and bounded independent
-  verification and analysis programs.
-keywords:
-  - OEIS
-  - A110861
-  - binary codes
-  - isodual codes
-  - canonical augmentation
-license: MIT
-repository-code: "https://github.com/carcorti/A110861"
-url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
-doi: "10.5281/zenodo.xxxxxxxx"
-preferred-citation:
-  type: article
-  title: "Even binary isodual codes of length 20: a computational extension of A110861"
-  authors:
-    - family-names: Corti
-      given-names: Carlo
-      email: carlo.corti@outlook.com
   year: 2026
-  doi: "10.5281/zenodo.xxxxxxxx"
-  url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+  doi: 10.5281/zenodo.24757939
+  url: https://doi.org/10.5281/zenodo.24757939

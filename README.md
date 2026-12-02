@@ -1,11 +1,13 @@
 # A110861: even binary isodual codes of length 20
 
-Carlo Corti · December 2026.
-Release [`v1.0`](https://github.com/carcorti/A110861/releases/tag/v1.0),
-published 2 December 2026, contains the source, data and provisional manuscript.
-The source archives for this tag provide the fixed GitHub package. Zenodo
-synchronization is enabled; confirmation of its deposited record and DOI is
-tracked separately. No OEIS submission is implied.
+Carlo Corti · December 2026. Software release v1.0.2.
+The package includes the final manuscript source and PDF, the exact census
+data and the programs needed for bounded verification and reproduction.
+Repository: https://github.com/carcorti/A110861 .
+Release: https://github.com/carcorti/A110861/releases/tag/v1.0.2 .
+Zenodo release series: https://doi.org/10.5281/zenodo.24757939 .
+The series DOI follows the latest deposit; each deposited version has its own
+DOI. No OEIS submission is implied.
 
 A110861 counts coordinate-permutation classes of even binary linear codes of
 length `2n` that are isodual and are not self-dual. The canonical table covers
@@ -37,7 +39,9 @@ parallelism uses up to four worker processes.
 | --- | --- |
 | `src/a110861.c`, `src/Makefile` | Exact reviewed and executed C17 source and build recipe; unchanged bytes |
 | `figures/a3count.png` | Author-selected supplementary illustration; preserved original PNG |
-| `paper/A110861_v4.tex` | Monolithic English manuscript; inline bibliography; no external figure or scientific input dependencies |
+| `paper/A110861.tex` | Final monolithic English manuscript; inline bibliography; self-contained scientific source |
+| `paper/A110861.pdf` | Matching compiled manuscript, included in the checksum inventory |
+| `.gitignore` | Generated TeX/Python/build artifacts excluded; delivered PDF remains tracked |
 | `data/b110861.txt` | Canonical contiguous `n a(n)` table, one terminal blank line |
 | `data/ref8.txt` | Historical OEIS prefix, expressly limited to `n=1..8` |
 | `data/a110861.txt` | Documentary census table at `n=9,10`; column definitions are in its comments |
@@ -62,13 +66,13 @@ program hashes and diagnostic commands as history. A path mentioned there does
 not promise that its target is in this package. The public reproduction routes
 below require only this payload and the explicit external dependencies.
 
-`A110861_v4.tex` changes only the availability paragraph of reviewed v3, to
-reflect this local package. Scientific text, results and DOI sentinel are
-preserved. The supplementary illustration [a3count.png](figures/a3count.png) is included
-at the author's request. It is not a TeX build dependency. The other two workspace
-PNG illustrations are not referenced by the monolithic TeX and are excluded. Obsolete drafts, review
-conversations/transport aliases, old binaries, system libraries and operational
-forecasts are excluded. The optional original-state archives (`runs/n09.tzst`,
+The final manuscript uses the release-series DOI and is supplied as both
+[TeX](paper/A110861.tex) and [PDF](paper/A110861.pdf).
+The supplementary [a3count.png](figures/a3count.png) illustration is included
+at the author's request. It is not a TeX build dependency. The other workspace
+illustrations, obsolete drafts, private review conversations and transport
+copies, old binaries, system libraries and operational forecasts are excluded.
+The optional original-state archives (`runs/n09.tzst`,
 `runs/n10.tzst`, together 123414928 bytes) remain in the local workspace.
 They are unnecessary for source-based reproduction and are not uploaded here.
 Their journals/snapshots expand to 637078640 bytes. Replaying those exact
@@ -209,6 +213,29 @@ Compare scientific counters and validated class sets. For `n=9`, substitute
 The original negative verdicts and full ambient accounting have not been
 independently exhaustively regenerated at `n=10` during packaging.
 
+## Build the manuscript PDF
+
+The delivered PDF was compiled from paper/A110861.tex with pdfLaTeX and TeX
+Live, using the packages listed in the source. It has no external figure,
+scientific input/include or bibliography-file dependencies. To rebuild from
+the package root in a fresh external directory:
+
+~~~sh
+a861_paper_dir=$(mktemp -d /tmp/a861-paper-XXXXXX)
+export SOURCE_DATE_EPOCH=1796169600
+export FORCE_SOURCE_DATE=1
+pdflatex -halt-on-error -interaction=nonstopmode -output-directory "$a861_paper_dir" paper/A110861.tex
+pdflatex -halt-on-error -interaction=nonstopmode -output-directory "$a861_paper_dir" paper/A110861.tex
+pdflatex -halt-on-error -interaction=nonstopmode -output-directory "$a861_paper_dir" paper/A110861.tex
+printf '%s\n' "$a861_paper_dir/A110861.pdf"
+~~~
+
+The resulting A110861.pdf is in the printed directory. The fixed build epoch
+corresponds to 2 December 2026 UTC. Check the last log for warnings and confirm
+that references have settled. The public --tex option is a separate three-pass
+draft-mode syntax check; the delivered PDF itself is protected by checks.sha256.
+Generated auxiliaries are not part of the publication payload.
+
 ## Attribution, citation and limits
 
 Han, *Classification of binary formally self-dual even codes of length 18*,
@@ -223,13 +250,7 @@ supplemental scripts are audit tools, not an independently reviewed producer.
 `verify.py` and the extracted input adapter were prepared during packaging.
 
 Public repository: https://github.com/carcorti/A110861 .
-Intended archive locator: https://doi.org/10.5281/zenodo.xxxxxxxx .
-The DOI is the author's literal provisional sentinel at both software and
-article level; that string does not identify a deposited Zenodo record. The
-versioned manuscript preserves its preparation snapshot. This initial release
-retains the provisional TeX name and DOI sentinel; their later finalization
-requires the verified official locator and a separately authorized update.
-Actual GitHub and Zenodo downloads require separate release verification;
-local validation alone does not establish a distributed-release check. Every
-later release requires the author's explicit authorization and confirmation
-of enabled Zenodo synchronization for this repository and tag.
+Zenodo release-series DOI: https://doi.org/10.5281/zenodo.24757939 .
+Use CITATION.cff for the software and article citation metadata. The concept
+DOI identifies the series; release-specific records identify fixed deposited
+bytes. Actual GitHub and Zenodo downloads require separate release verification.

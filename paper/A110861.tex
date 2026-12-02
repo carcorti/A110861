@@ -5,6 +5,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=1in]{geometry}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Even binary isodual codes of length 20: a computational extension of A110861},pdfauthor={Carlo Corti},pdfsubject={Exact census and verification of OEIS A110861},pdfkeywords={OEIS, A110861, binary isodual codes, canonical augmentation}}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}[proposition]{Lemma}
 \newtheorem{result}[proposition]{Computational result}
@@ -360,7 +361,7 @@ separate Python implementation from the start of the catalog.
 Section~\ref{sec:validation} gives the scope of these checks and the
 additional tests on the retained records. The project citation
 \cite{project} identifies the source, count table and validation
-evidence and gives the intended release locators.
+evidence and its release-series locator.
 
 Table~\ref{tab:prefix} gives the contiguous A110861 values through $n=10$.
 
@@ -564,21 +565,21 @@ Independent comparison of complete orbit sets covers $1\leq n\leq4$.
 The next A110861 term remains open here.
 
 \section*{Data availability}
-The local publication package contains the producer and unchanged build
-recipe, canonical count and supporting tables, compressed positive catalogs,
-validation and analysis programs, and compact execution records. Its README
-gives dependency acquisition, bounded checks and source-based reproduction
-commands. The catalogs cover non-self-dual isodual representatives.
+The reproducibility materials are distributed through the GitHub repository
+and Zenodo release series cited in Reference~\cite{project}. The accompanying
+package contains the producer and unchanged build recipe, canonical count and
+supporting tables, compressed positive catalogs, validation and analysis
+programs, compact execution records, this monolithic \LaTeX{} source and
+its matching PDF. The README gives dependency acquisition, bounded checks
+and source-based reproduction commands. The catalogs contain non-self-dual
+isodual representatives.
 The original transaction journals and snapshots remain in verified lossless
-local archives for optional original-execution inspection; these archives
-are outside the publication package. The package's small execution records
-report the original coverage checks, while reproducing the full census
-requires a fresh source-based traversal.
-The repository and archive locators listed in the References designate
-the intended public release. The package is prepared locally for author
-inspection; verification of an actual distributed release remains pending.
-The Zenodo DOI placeholder will be replaced after the first publication on
-Zenodo, when the author supplies the verified designated official locator.
+local archives for optional inspection of the original execution; these
+archives are outside the public package. Compact execution records report
+the original coverage checks. Reproducing the full census requires a fresh
+source-based traversal. The Zenodo DOI identifies the release series;
+individual deposits and repository tags identify fixed versions of the
+reproducibility package.
 
 \section*{AI use disclosure}
 Large language models were used as research and drafting assistants
@@ -684,10 +685,10 @@ Consulted 2 December 2026.
 
 \bibitem{project}
 C. Corti, \emph{Even binary isodual codes of length 20:
-a computational extension of A110861}, GitHub repository and Zenodo archive,
+a computational extension of A110861}, GitHub repository and Zenodo release series,
 2026. \url{https://github.com/carcorti/A110861};
-\url{https://doi.org/10.5281/zenodo.xxxxxxxx}.
-Intended release locators; the Zenodo DOI is an author-designated placeholder.
+\url{https://doi.org/10.5281/zenodo.24757939}.
+Zenodo release-series DOI.
 
 \bibitem{fields}
 J. E. Fields, P. Gaborit, W. C. Huffman and V. Pless,

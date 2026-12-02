@@ -224,11 +224,11 @@ def full_checks(work, archive):
 
 
 def tex_check(work):
-    source = ROOT/'paper/A110861_v4.tex'
+    source = ROOT/'paper/A110861.tex'
     for _ in range(3):
         run(['pdflatex','-draftmode','-halt-on-error','-interaction=nonstopmode',
              '-output-directory',work,source], work)
-    log = (work/'A110861_v4.log').read_text()
+    log = (work/'A110861.log').read_text()
     need(not any(x in log for x in ('LaTeX Warning:', 'Overfull', 'undefined references')), 'TeX warnings')
     return 'PASS (draftmode, no PDF generated)'
 
