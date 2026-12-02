@@ -1,0 +1,713 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{result}[proposition]{Computational result}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hull}{\operatorname{Hull}}
+\newcommand{\gbinom}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_2}
+\title{Even binary isodual codes of length 20:\\
+a computational extension of A110861}
+\author{Carlo Corti\\Independent researcher\\
+\texttt{carlo.corti@outlook.com}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We report 40290 coordinate-permutation classes of even binary linear
+isodual but non-self-dual codes of length 20, giving $a(10)=40290$
+for OEIS A110861. A fixed-dimension canonical augmentation enumerates
+10219448 classes in an ambient family of even $[20,10]$ codes containing
+the all-one vector. Exact dual comparison selects the isodual classes.
+The census also yields 2262404 even formally self-dual non-self-dual
+classes, the corresponding value of A110859. The count relies on the native canonical construction and its completed
+traversal, with exact orbit-mass accounting as a consistency check.
+The retained catalog contains one record per reported non-self-dual
+isodual class. A separate Python audit verifies the membership and
+duality witness of every record. A further pass found distinct
+canonical keys throughout the catalog using the production graph
+backend. The catalog has minimum-distance distribution
+$(21812,18471,7)$ at distances $(2,4,6)$, respectively.
+At length 18 the computation reproduces Han's published value
+$2524-9=2515$; that term is not a new discovery.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 94B05; Secondary 05E18, 68R10.
+
+\noindent\textbf{Key words and phrases.}
+binary linear code, isodual code, formally self-dual code,
+canonical augmentation, automorphism group, OEIS A110861.
+
+\section{Introduction}
+An isodual code is equivalent to its orthogonal dual under a permutation
+of coordinates. This condition is weaker than equality with the dual
+and stronger than equality of weight enumerators. The distinction makes
+the classification problem substantially different from a classification
+of self-dual codes alone.
+OEIS A110861 counts even binary linear isodual codes that are not
+self-dual, with length $2n$ and equivalence under coordinate permutations
+\cite{oeis861}. Write $a(n)$ for this count, with initial index $n=1$.
+N. J. A. Sloane contributed the entry on 19 September 2005. The archived
+entry and revision history record the prefix through $n=8$. Huffman's
+survey tabulates the non-self-dual isodual counts for $3\leq n\leq8$
+\cite[Table 4]{huffman}. Earlier classifications of even formally
+self-dual codes include Kennedy and Pless \cite{kennedy} and
+Betsumiya and Harada \cite{betsumiya}.
+
+Han classified all even formally self-dual codes of length 18 in 2012
+\cite{han}. His Theorem 1.1 gives 26568 formally self-dual classes,
+2524 isodual classes and 9 self-dual classes, with the latter included
+in the former two counts. Consequently
+\begin{equation}\label{eq:han}
+ a(9)=2524-9=2515.
+\end{equation}
+The present length-18 calculation reproduces this published result.
+The length-20 calculation supplies the next local term, together with a
+catalog of representatives, duality witnesses and native automorphism
+orders. The same census provides an auxiliary total for A110859, whose
+formal self-duality condition is weaker \cite{oeis859}.
+
+The method restricts McKay's canonical construction paths \cite{mckay}
+to the all-one-containing family in Lemma~\ref{lem:ambient}. Han's
+parity and odd-column observations \cite{han} supply the coding-theory
+context for this restriction. For the systematic column-by-column
+construction and the parent test, we follow Bouyukliev and Bouyuklieva
+\cite{augment} and the published treatment with Kurz
+\cite[Section II-B]{augmentjournal}. Our implementation uses nauty for colored-graph
+canonicalization \cite{nauty}. It generates an ambient family first;
+neither isoduality nor formal self-duality is imposed on partial codes.
+
+The contribution is a finite computational classification and its positive
+catalog, with explicit validation boundaries. A targeted literature check
+in December 2026 did not locate an applicable full length-20 total in the
+sources examined. This is not a claim of worldwide priority. Retrieved
+OEIS pages were cached, and their linked b-files could not be authenticated
+in that check. These access limits affect external comparison, not the
+identity of the completed local computation.
+
+\section{Definitions and the ambient family}
+For $L\geq1$, a binary linear code $C\leq\F^L$ is a vector subspace.
+Its dimension is denoted by $k$, and the scalar product is
+$u\cdot v=\sum_{j=1}^L u_jv_j$ in $\F$. Its dual is
+$C^\perp=\{v:u\cdot v=0\text{ for every }u\in C\}$.
+Coordinate permutations act on codewords and hence on codes; no
+permutation of the set of codewords beyond this induced action is part
+of the equivalence relation. Row operations on a generator matrix change
+the basis, not the code.
+
+Write $\mathbf1_L=(1,\ldots,1)$ and
+$E_L=\{v\in\F^L:\wt(v)\equiv0\pmod2\}$.
+A code is even if $C\leq E_L$.
+For $A_i(C)=\#\{c\in C:\wt(c)=i\}$, let
+$W_C(x,y)=\sum_{i=0}^L A_i(C)x^{L-i}y^i$.
+The conditions studied here are
+\[
+ C=C^\perp\quad\text{(self-dual)},\qquad
+ C\cong C^\perp\quad\text{(isodual)},\qquad
+ W_C=W_{C^\perp}\quad\text{(formally self-dual)}.
+\]
+They imply one another in this order; the reverse implications do not
+hold in general \cite{han,huffman}. Any isodual or formally self-dual
+code has $k=L-k$, since equivalence or equal enumerators gives equal
+cardinalities. Thus $L=2n$ and $k=n$.
+
+\begin{lemma}\label{lem:ambient}
+Every even formally self-dual binary code of length $2n$, and therefore
+every code counted by A110861, belongs to
+\[
+ \mathcal X_n=\{C\leq E_{2n}:\dim C=n,
+                         \ \langle\mathbf1_{2n}\rangle\leq C\}.
+\]
+The number of labeled subspaces in $\mathcal X_n$ is
+\begin{equation}\label{eq:gauss}
+ |\mathcal X_n|=\gbinom{2n-2}{n-1}
+ =\prod_{i=0}^{n-2}\frac{2^{2n-2-i}-1}{2^{n-1-i}-1},
+\end{equation}
+where the product is 1 when $n=1$.
+\end{lemma}
+\begin{proof}
+Formal self-duality and evenness of $C$ imply that $C^\perp$ is even.
+Hence $\mathbf1_{2n}\in(C^\perp)^\perp=C$.
+Since $\mathbf1_{2n}\in E_{2n}$, the quotient
+$E_{2n}/\langle\mathbf1_{2n}\rangle$ has dimension $2n-2$.
+The correspondence $C\mapsto C/\langle\mathbf1_{2n}\rangle$ identifies
+$\mathcal X_n$ with the $(n-1)$-dimensional subspaces of
+$E_{2n}/\langle\mathbf1_{2n}\rangle$. Counting ordered
+independent vectors and dividing by the number of ordered bases proves
+\eqref{eq:gauss}.
+\end{proof}
+The ambient family is generally larger than the formally self-dual
+family. In particular, evenness and presence of $\mathbf1_{2n}$ do not imply
+formal self-duality or isoduality.
+
+\section{Canonical augmentation and classification}
+\subsection{Columns, parity and canonical deletion}
+Fix dimension $n\geq1$. For $n\leq t\leq2n$, put
+\[
+ \mathcal F_t=\{C\leq\F^t:\dim C=n,\ \mathbf1_t\in C\}.
+\]
+At lengths $t<2n$ we generate $\mathcal F_t$ up to equivalence.
+At $t=2n$ we restrict to its even members, namely $\mathcal X_n$.
+Choose an information set (a set of $n$ coordinates on which projection
+is bijective) and put it first, so that a generator has the systematic
+form $G=[I_n\mid A]$. The first $n$ coordinates of $mG$ are the
+message $m$. Thus $\mathbf1_t$ can only have message $\mathbf1_n$, and
+it belongs to the code exactly when every column has odd weight.
+Appending an odd column preserves this condition. Puncturing a coordinate
+preserves the all-one word by projection. If the dimension stays $n$,
+every systematic generator of the punctured code again has odd columns.
+This is the generator-matrix counterpart of Han's odd-column observation
+\cite[Lemma 2.1]{han}.
+
+Let $P_\pi$ be the permutation matrix acting on row words by sending
+coordinate $j$ to $\pi(j)$. For a parent automorphism $\pi$ there is
+a unique invertible $T$ with $GP_\pi=TG$. Extending $\pi$ to fix the
+new coordinate takes the row space of $[G\mid v]$ to that of
+$[G\mid T^{-1}v]$, since $[GP_\pi\mid v]=T[G\mid T^{-1}v]$.
+As $\pi$ ranges over the group, the matrices $T^{-1}$ and $T$ give
+the same column orbits. Moreover $\mathbf1_nTG=\mathbf1_t$ because
+$\pi$ fixes $\mathbf1_t$. Full row rank gives
+$\mathbf1_nT=\mathbf1_n$, so these matrices preserve column parity.
+We try one representative per odd-column orbit. The root is
+$\F^n$, with generator $I_n$. Its $S_n$ action gives one case
+per odd column weight, hence five cases at $n=10$.
+
+Write $D(B)$ for the deletion orbit of a child $B$. In the canonical
+coordinate order from Section~\ref{sec:graph}, choose the first coordinate
+outside the supports of weight-one words and take its $\Aut(B)$-orbit.
+Since $\mathbf1_t$ belongs to every intermediate code, no coordinate
+is identically zero.
+Puncturing coordinate $j$ loses rank exactly when the $j$th standard unit
+vector $e_j$ lies in $B$: the kernel of puncturing is
+$B\cap\langle e_j\rangle$. A child of length greater than $n$ has
+a rank-preserving deletion because at most $n$ distinct unit vectors
+can lie in an $n$-dimensional code. All coordinates in $D(B)$ give
+equivalent punctures, since an automorphism carrying one coordinate
+to another induces a permutation of the remaining coordinates.
+The parent test accepts when the newly adjoined coordinate is in $D(B)$.
+The deletion orbit is invariant under equivalence, as shown below.
+In particular, an equivalence fixing the added coordinate preserves the
+outcome of the test, so it is constant on the parent's column orbits.
+
+At length $2n-1$, evenness determines the last column uniquely:
+\begin{equation}\label{eq:parity}
+ v_{2n}=\sum_{j=1}^{2n-1}v_j,
+\end{equation}
+where the columns include those of $I_n$ and the sum is in $\F^n$.
+Its parity is odd because the sum has $2n-1$ odd summands. A parent
+automorphism permutes the existing columns in $GP_\pi=TG$, so $T$
+fixes their sum. Conversely, after any rank-preserving deletion from
+an even final code, the deleted column equals the sum of the remaining
+columns in the same row basis, since each original row has even weight.
+Thus the unique even completion restores that column. The completed
+child still undergoes the parent test.
+
+\begin{proposition}\label{prop:coverage}
+With exact parent automorphisms and an invariant deletion orbit, the
+construction produces exactly one representative of each
+coordinate-permutation class in $\mathcal F_t$ for $n\leq t<2n$
+and in $\mathcal X_n$ at length $2n$.
+\end{proposition}
+\begin{proof}
+We induct on the length over the stated families, starting with the
+unique root. For coverage, take a target child $B$ and move a
+coordinate in $D(B)$ to the last position. Its puncture has rank $n$
+and contains the all-one word, so by induction it is equivalent to a
+generated parent. Extend that equivalence to fix the last coordinate.
+The parent's information set is still an information set of the child,
+because projection there has rank $n$ already on the puncture. The
+child's systematic generator is therefore uniquely $[G\mid v]$ for the
+generated parent's generator $G$.
+This extension has odd $v$ and passes the parent test by invariance of
+$D(B)$. Before the final level, the selected orbit representative
+passes the same test and yields an equivalent child. At the final
+level, equation~\eqref{eq:parity} yields the required extension directly.
+
+For uniqueness, an equivalence between two accepted children carries
+their deletion orbits onto each other. Compose it with an automorphism
+of the second child to map the first added coordinate to the second.
+Puncturing gives equivalent generated parents. By induction these are
+the same parent. The adjusted equivalence then restricts to a parent
+automorphism and relates the two appended columns by the induced matrix
+action and uniqueness of the systematic generator. The columns belong
+to the same orbit, from which only one extension is tried. At the last
+level there is only one possible even extension of that parent.
+Each step increases length and has finitely many columns to try, so the
+traversal terminates at length $2n$.
+\end{proof}
+
+All intermediate codes may be considered regardless of evenness or
+isoduality. Evenness is imposed by the final completion, and isoduality
+is tested on the final codes.
+
+\subsection{A faithful graph representation}
+\label{sec:graph}
+For a rank-$n$ code at length $t$, enumerate its nonzero words by
+increasing weight, keeping whole weight layers until their span first
+has rank $n$. Build a bipartite incidence graph: one color for the
+$t$ coordinates, and a separate color for the words of each retained
+weight. A coordinate is adjacent to a word when that word has a 1
+there. The complete final layer is retained even if the span reaches
+rank $n$ partway through it.
+
+\begin{lemma}\label{lem:graph}
+The colored incidence graphs of two such codes are isomorphic if and
+only if the codes are coordinate-permutation equivalent. Their graph
+automorphism groups restrict isomorphically to the coordinate
+automorphism groups of the codes.
+\end{lemma}
+\begin{proof}
+Coordinate equivalence preserves complete weight layers and the rank
+at each cutoff, so it induces a graph isomorphism. Conversely, a colored
+graph isomorphism preserves the coordinate color and maps a retained
+word's neighborhood to the permuted support of that word. Therefore its
+coordinate permutation maps the set of retained words bijectively and,
+by taking spans, maps the entire codes. The same argument applies to
+automorphisms. A graph automorphism fixing the coordinates fixes every
+word vertex because distinct binary words have distinct supports. Thus
+restriction is injective as well as surjective.
+\end{proof}
+Using only minimum-weight words when they fail to span would not
+justify Lemma~\ref{lem:graph}. Equivalent codes give the same canonical
+colored graph. Two maps to that graph differ by an automorphism after
+transport to the common labeling. The first canonical coordinate
+outside the unit-word supports therefore determines the same orbit
+under either map. This supplies the invariant deletion orbit in
+Proposition~\ref{prop:coverage}. Reducing a generator to reduced row
+echelon form after the canonical coordinate permutation gives the key
+used for code equivalence.
+
+The implementation uses dense nauty 2.9.3 with 64-bit graph words
+\cite{nauty,guide}. In its automorphism callback the permutation entry
+at $j$ is the image of vertex $j$. For the parent action, the producer
+recovers $T$ from the systematic block of the permuted generator and
+checks $GP_\pi=TG$ on the entire matrix. It forms column orbits by
+joining $v$ with $Tv$ for each generator of the parent automorphism
+group, using the equality of orbits established above. For the group
+order it multiplies the stabilizer indices reported from leaf to root by
+\texttt{userlevelproc}, initialized to 1 at the leaf
+\cite[Section 9, pp.~37--38]{guide}. The product telescopes to the
+graph group order, which equals $|\Aut(C)|$ by
+Lemma~\ref{lem:graph}. The producer checks non-leaf indices and
+bounds every product by $L!$, which fits in 128 bits throughout the
+supported range $L\leq22$.
+
+\subsection{Terminal predicates and mass}
+Every final ambient class first contributes
+$(2n)!/|\Aut(C)|$ to the mass, before any self-duality filter.
+For a rank-$n$ code of length $2n$ with generator $G$,
+$C=C^\perp$ if and only if $GG^T=0$.
+Other classes are tested by computing a dual basis and both complete
+weight histograms. The integer MacWilliams identities are checked in the form
+\[
+ 2^n A_j(C^\perp)=\sum_{i=0}^{2n} A_i(C)K_j(i),\qquad
+ K_j(i)=\sum_{s=0}^j(-1)^s\binom{i}{s}\binom{2n-i}{j-s},
+\]
+with out-of-range binomial coefficients equal to zero.
+For completeness, character orthogonality gives
+$\sum_{c\in C}(-1)^{c\cdot v}=2^n$ if $v\in C^\perp$ and zero otherwise.
+Multiply by $x^{2n-\wt(v)}y^{\wt(v)}$ and sum over all $v$.
+Factoring the coordinate sums yields
+$2^nW_{C^\perp}(x,y)=W_C(x+y,x-y)$; comparing coefficients gives the
+displayed identities.
+Equal histograms identify formal self-duality. Only those survivors
+require canonical comparison with the dual for isoduality. Equality of
+canonical code keys supplies a coordinate permutation, which is checked
+directly on a generator basis against the dual space.
+Self-dual classes are counted separately and excluded from A110861.
+
+For a complete set $\mathcal R_n$ of ambient class representatives,
+orbit--stabilizer and Lemma~\ref{lem:ambient} imply
+\begin{equation}\label{eq:mass}
+ \sum_{C\in\mathcal R_n}\frac{(2n)!}{|\Aut(C)|}
+       =\gbinom{2n-2}{n-1}.
+\end{equation}
+The right-hand side can be computed without the traversal. Comparing
+it with the accumulated mass checks generation in aggregate and uses
+the group orders computed by the same graph backend. Compensating
+omissions, duplications or group-order errors can preserve the sum.
+Completeness depends on Proposition~\ref{prop:coverage},
+Lemma~\ref{lem:graph}, and their correct implementation and execution.
+
+\section{Finite census and catalog properties}
+\begin{result}\label{thm:result}
+The completed length-20 census gives $a(10)=40290$. It visits
+10219448 ambient classes, of which 2262420 are formally self-dual,
+including 16 self-dual classes. Including the self-dual classes, the
+isodual total is 40306. The covered and expected labeled masses are
+both
+\[
+ \gbinom{18}{9}=8339787869494479328087443.
+\]
+\end{result}
+
+All five root searches completed. Reconciliation checked the counters
+and record ranges against 794654 journal entries and their corresponding
+snapshots. The reference mass was recomputed in Python using the
+Gaussian-binomial recurrence, independently of the accumulated orbit
+sizes. Membership and witnesses were checked on all 40290 records, first
+with the native verifier in 41 contiguous intervals and then with a
+separate Python implementation from the start of the catalog.
+Section~\ref{sec:validation} gives the scope of these checks and the
+additional tests on the retained records. The project citation
+\cite{project} identifies the source, count table and validation
+evidence and gives the intended release locators.
+
+Table~\ref{tab:prefix} gives the contiguous A110861 values through $n=10$.
+
+\begin{table}[htbp]
+\centering
+\caption{A110861 through $n=10$. The computation reproduces the
+archived OEIS prefix through $n=8$ and Han's published count at $n=9$.
+The length-20 census supplies $n=10$.}
+\label{tab:prefix}
+\begin{tabular}{rrrrrrrrrrr}
+\toprule
+$n$&1&2&3&4&5&6&7&8&9&10\\
+\midrule
+$a(n)$&0&0&1&3&8&20&67&331&2515&40290\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The auxiliary non-self-dual formally self-dual count is
+\begin{equation}\label{eq:aux}
+ \mathrm{A110859}(10)=2262420-16=2262404.
+\end{equation}
+This is a subtraction from complete native counters, not a count
+inferred from the positive isodual catalog. For comparison, Han's
+length-18 counters give $26568-9=26559$ for A110859 and
+\eqref{eq:han} for A110861. The length-18 run has 83820 ambient classes and agrees with Han on
+the formally self-dual, isodual and self-dual totals after aligning the
+counting conventions. The self-dual totals at lengths 18 and 20 also
+agree with Huffman's survey \cite[Table 1]{huffman}.
+
+\subsection{Distance and hull distributions}
+The retained catalog consists of the non-self-dual isodual classes only.
+It does not contain all 2262420 formally self-dual classes.
+For a code $C$, define $\Hull(C)=C\cap C^\perp$ and
+$h(C)=\dim\Hull(C)$. These quantities are invariant under coordinate
+permutation.
+
+For a full-rank generator $G$, the map from message vectors to codewords
+identifies the kernel of $GG^T$ with $\Hull(C)$; hence
+$h(C)=n-\operatorname{rank}(GG^T)$.
+When $C$ is even, $GG^T$ is alternating over $\F$, and its rank is even.
+Indeed, a nonzero off-diagonal entry splits off a nondegenerate
+two-dimensional alternating block; induction on the remaining
+orthogonal complement proves the assertion. Thus $h(C)\equiv n\pmod2$.
+For $C\in\mathcal X_n$, the all-one word belongs to the hull, so
+$h(C)\geq1$, and $h(C)=n$ is equivalent to self-duality. Hence the
+possible positive-catalog hull dimensions at length 20 are $2,4,6,8$.
+Table~\ref{tab:hull} gives their counts by minimum distance $d$,
+the minimum weight of a nonzero codeword.
+
+\begin{table}[htbp]
+\centering
+\caption{Length-20 non-self-dual isodual classes by minimum distance
+$d$ and hull dimension $h$. Every entry is an analysis of the retained
+positive catalog; all rows and columns count equivalence classes.}
+\label{tab:hull}
+\begin{tabular}{rrrrrr}
+\toprule
+$d\backslash h$&2&4&6&8&Total\\
+\midrule
+2&11620&8370&1662&160&21812\\
+4&10420&6807&1150&94&18471\\
+6&6&1&0&0&7\\
+\midrule
+Total&22046&15178&2812&254&40290\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The catalog has 392 distinct weight enumerators. Since
+$\mathbf1_{20}\in C$, complementation pairs the words of weights $i$
+and $20-i$; every histogram in the analysis has this symmetry.
+The native automorphism fields have 233 distinct orders, ranging from
+1 to 13168189440000; 12168 classes have trivial coordinate automorphism
+group. These order summaries use fields checked by the native
+verifier with the production backend.
+
+As a validation of the analysis procedure, the length-18 catalog gives
+1773, 741 and 1 non-self-dual isodual classes at distances 2, 4 and 6.
+These are exactly Han's inclusive counts after subtracting the
+corresponding 7, 2 and 0 self-dual classes \cite[Theorem 1.1]{han}.
+The catalog also agrees with Han's Tables 3 and 4 for each of the 212
+weight enumerators with positive non-self-dual isodual multiplicity,
+obtained by subtracting the self-dual count in each row from its
+inclusive isodual count. The analysis program uses Gray-order word generation, Gram-matrix rank
+and exact integer counters. Hand-computable fixtures, explicit hull
+intersections and sampled comparisons with the separately retained
+Python algebra check its actual task. This analysis does not repeat
+the exhaustive census or introduce an additional inequivalence test.
+
+\subsection{The extremal subfamily}
+A110860 counts non-self-dual even formally self-dual codes attaining
+the largest possible minimum distance among all even formally self-dual
+codes of the same length \cite{oeis860}. Huffman's Table 5 \cite{huffman}
+gives the non-self-dual counts $1,7,41519,0$ at lengths $18,20,22,24$,
+respectively. At length 22, Harada and \"Osterg\aa rd give the inclusive
+total $41520$ \cite{haradaost}, of which one is self-dual.
+
+At length 20 the maximum minimum distance is 6. Fields, Gaborit,
+Huffman and Pless classified exactly seven even formally self-dual
+$[20,10,6]$ classes \cite{fields}. At this length the self-dual count
+at distance 6 is zero \cite[Table 5]{huffman}. The seven audited
+distance-6 isodual classes in Table~\ref{tab:hull} lie in that family,
+since isoduality implies formal self-duality. To distinguish these seven
+codes without canonicalization, for each coordinate $i$ we count
+weight-6 words whose supports contain $\{i,j,k\}$ for every pair
+$\{j,k\}\subseteq\{1,\ldots,20\}\setminus\{i\}$. Take the multiset of
+these counts at each $i$, and then the multiset over $i$. Coordinate
+permutations preserve this invariant, which takes seven different values
+on the seven records. Thus these records represent every class in the
+published extremal family. The unrestricted count for A110861 at length
+22 remains undetermined by the present computation.
+
+\section{Implementation, validation and reproducibility limits}
+\label{sec:validation}
+The native producer is C17 with checked unsigned 128-bit counters,
+32-bit codewords and exact integer mass accumulation. It uses a pinned
+nauty source distribution and OpenSSL for integrity digests.
+The canonical build uses GCC with \texttt{-O3 -g -std=c17}, strict
+warnings and \texttt{-Werror}; its embedded compiler identification
+is GCC 13.3.0. The backend is compiled separately with 64-bit graph
+words. The source supports $n\leq11$; this software bound supplies no
+computed result at length 22.
+
+Generation used up to four worker processes on an AMD Ryzen 9 7940HS
+(x86-64) under Linux Mint 22.3 with kernel 6.17.0-42-generic.
+Across 16 execution sessions, each processing one or more of the five
+root searches, the elapsed generation time summed to about 51425
+seconds (14 hours 17 minutes). This includes the operator wrapper
+within each session. Native positive verification took about 94 seconds,
+and the separate positive audit using Python 3.12.3 took about 52 seconds.
+The combined elapsed time was about 51571 seconds, excluding pauses
+between sessions and subsequent catalog analysis.
+
+Persistent generation uses fixed root cases and transactionally committed
+depth-first stacks, with exact counter snapshots and positive-record
+ranges in a chained journal. A positive record stores a generator,
+a permutation to its dual, its native automorphism order and integrity
+information. This supports resumption during generation and binds the
+accepted outputs to their owners. The campaign is complete and stopped
+at $n=10$; no length-22 generation was performed for this paper.
+
+The verification combines the following checks.
+\begin{enumerate}
+\item The mathematical construction and graph representation justify
+coverage and the equivalence predicate, subject to correct realization.
+\item Pre-run tests compare complete native orbit sets, classifications
+and automorphism orders with an independent Python orbit enumeration
+for $1\leq n\leq4$. A direct Python orbit enumeration supplied during
+manuscript review also agrees with the native totals through $n=5$.
+Native known-term replay reaches $n=8$, followed by the separate
+length-18 reproduction of Han. Compiler, sanitizer,
+static-analysis, persistence and interruption checks support the
+implementation in their recorded finite domains; they are not proofs
+of all executions. The statically linked backend was not fully
+sanitizer-instrumented in those tests.
+\item Completed root coverage, reconciled transaction ranges and
+\eqref{eq:mass} support the length-20 native census. The mass check
+does not independently prove absence of duplicate or omitted classes.
+\item Native verification recomputes positive graph, group-order and
+duality-witness checks with the production backend. The separate
+Python audit reconstructs exact spaces and duals and checks full rank
+by span cardinality and elimination pivot count. It also checks
+evenness, the all-one word, non-self-duality, bijectivity of each
+permutation and equality of its image with the dual. A supplemental
+Python check verified the same duality witnesses directly by
+orthogonality of the original and permuted bases, which both have
+rank $n$. These Python checks concern membership and witnesses only.
+\item A separate pass on the retained records recomputed their
+canonical code keys and found every key distinct within each of the
+length-18 and length-20 catalogs. This pass reused the producer's
+canonicalization routine and graph backend.
+\end{enumerate}
+
+At length 20 the auxiliary count \eqref{eq:aux} and the classification
+of the 2222114 formally self-dual but non-isodual classes rely on
+the native predicates. The positive audits cannot detect false
+negatives or verify automorphism orders independently. As a consistency
+check, dualization acts on the ambient classes as an involution:
+evenness and containment of $\mathbf1_{2n}$ pass to the dual, and
+coordinate permutations commute with dualization. Its non-isodual
+classes occur in pairs, separately inside and outside the formally
+self-dual family. At length 20 the two counts, 2222114 and 7957028,
+are both even. The retained catalogs contain only the non-self-dual
+isodual representatives, so they cannot be used to re-sum the full
+ambient mass or to recheck the native negative verdicts. The local
+small-case oracle, original inputs and execution receipts support
+further verification. The full length-20 traversal was performed
+with the native implementation.
+
+\section{Conclusion}
+The length-20 census extends the local A110861 table through $n=10$
+with $a(10)=40290$ and gives the auxiliary value A110859$(10)=2262404$.
+Its catalog describes the minimum-distance and hull-dimension strata.
+The seven distance-6 classes reproduce the count of the previously
+classified extremal family. The construction and completed native
+traversal support the census, with exact mass accounting. The retained
+isodual catalog has separate membership and duality-witness checks
+and a distinctness check using the production graph backend.
+Independent comparison of complete orbit sets covers $1\leq n\leq4$.
+The next A110861 term remains open here.
+
+\section*{Data availability}
+The local publication package contains the producer and unchanged build
+recipe, canonical count and supporting tables, compressed positive catalogs,
+validation and analysis programs, and compact execution records. Its README
+gives dependency acquisition, bounded checks and source-based reproduction
+commands. The catalogs cover non-self-dual isodual representatives.
+The original transaction journals and snapshots remain in verified lossless
+local archives for optional original-execution inspection; these archives
+are outside the publication package. The package's small execution records
+report the original coverage checks, while reproducing the full census
+requires a fresh source-based traversal.
+The repository and archive locators listed in the References designate
+the intended public release. The package is prepared locally for author
+inspection; verification of an actual distributed release remains pending.
+The Zenodo DOI placeholder will be replaced after the first publication on
+Zenodo, when the author supplies the verified designated official locator.
+
+\section*{AI use disclosure}
+Large language models were used as research and drafting assistants
+during the A110861 workflow, including OpenAI Codex and external
+LLM-based review systems from the ChatGPT, Claude, DeepSeek, Gemini,
+Grok, Mistral, Qwen, MiniMax, Meta AI and GLM families. They are named
+at family level where exact model-version metadata were not consistently
+available in the local review artifacts.
+
+Mathematical analysis. AI assistance helped reconcile the OEIS definition
+with the published inclusive counts, examine the all-one ambient reduction
+and canonical-deletion requirements, and organize the mass and hull
+arguments. Codex and LLM-based manuscript reviewers checked those
+statements against source papers, explicit linear-algebra arguments and
+preserved numerical evidence.
+
+Algorithm and code. Codex assisted with the C producer and Python
+validation tooling; ChatGPT, Claude and Gemini supplied code-review
+analysis. The accepted implementation is supported by frozen source and
+build identities, small independent orbit-set comparisons, known-term
+replay, compiler and diagnostic records, and the completed native and
+Python positive-audit receipts. Carlo Corti executed the official
+enumeration and audit operations. Code review was LLM-assisted.
+External manuscript reviews contributed criticism of the proofs,
+evidence boundaries and attribution.
+
+Manuscript. Codex assisted with drafting, primary-source checks and
+catalog analysis. Numerical statements were checked against the
+completed census receipts, the local b-file, retained positive records
+and validation programs. Numerical evidence does not depend on
+conversational assertions. The author takes full
+scientific responsibility for the mathematical statements, algorithm,
+implementation, numerical results, validation boundaries and conclusions.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{oeis861}
+OEIS Foundation Inc., \emph{A110861: Number of even isodual (but not
+self-dual) binary codes of length $2n$}, The On-Line Encyclopedia of
+Integer Sequences. Contributed by N. J. A. Sloane, 19 September 2005.
+\url{https://oeis.org/A110861}. Archived entry and revision history.
+Cached web representation consulted 2 December 2026.
+
+\bibitem{huffman}
+W. C. Huffman, \emph{On the classification and enumeration of self-dual
+codes}, Finite Fields and Their Applications \textbf{11} (2005),
+no. 3, 451--490. Publisher record:
+\url{https://www.sciencedirect.com/science/article/pii/S1071579705000444}.
+
+\bibitem{kennedy}
+G. T. Kennedy and V. Pless, \emph{On designs and formally self-dual
+codes}, Designs, Codes and Cryptography \textbf{4} (1994), 43--55.
+\url{https://link.springer.com/article/10.1007/BF01388559}.
+
+\bibitem{betsumiya}
+K. Betsumiya and M. Harada, \emph{Classification of formally self-dual
+even codes of lengths up to 16}, Designs, Codes and Cryptography
+\textbf{23} (2001), no. 3, 325--332.
+\url{https://link.springer.com/article/10.1023/A:1011223128089}.
+
+\bibitem{han}
+S. Han, \emph{Classification of binary formally self-dual even codes
+of length 18}, Journal of the Chungcheong Mathematical Society
+\textbf{25} (2012), no. 4, 633--642.
+\url{https://koreascience.kr/article/JAKO201218955784520.page}.
+
+\bibitem{oeis859}
+OEIS Foundation Inc., \emph{A110859: Number of even formally self-dual
+(but not self-dual) binary codes of length $2n$}, The On-Line Encyclopedia
+of Integer Sequences. Contributed by N. J. A. Sloane, 19 September 2005.
+\url{https://oeis.org/A110859}. Cached representation consulted
+2 December 2026.
+
+\bibitem{mckay}
+B. D. McKay, \emph{Isomorph-free exhaustive generation}, Journal of
+Algorithms \textbf{26} (1998), no. 2, 306--324.
+Author's corrected version consulted:
+\url{https://users.cecs.anu.edu.au/~bdm/papers/orderly.pdf}.
+
+\bibitem{augment}
+I. Bouyukliev and S. Bouyuklieva, \emph{Classification of linear codes
+using canonical augmentation}, arXiv:1907.10363v1 (2019),
+Sections 2--3. \url{https://arxiv.org/abs/1907.10363}.
+
+\bibitem{augmentjournal}
+I. Bouyukliev, S. Bouyuklieva and S. Kurz,
+\emph{Computer classification of linear codes},
+IEEE Transactions on Information Theory \textbf{67} (2021),
+no. 12, 7807--7814. Preprint: \url{https://arxiv.org/abs/2002.07826}.
+
+\bibitem{nauty}
+B. D. McKay and A. Piperno, \emph{Practical graph isomorphism, II},
+Journal of Symbolic Computation \textbf{60} (2014), 94--112.
+Preprint: \url{https://arxiv.org/abs/1301.1493}.
+
+\bibitem{guide}
+B. D. McKay and A. Piperno, \emph{nauty and Traces User's Guide
+(Version 2.9.0)}, 17 July 2025, especially Sections 5--9.
+\url{https://pallini.di.uniroma1.it/nug29.pdf}.
+Software release 2.9.3, \url{https://users.cecs.anu.edu.au/~bdm/nauty/}.
+Consulted 2 December 2026.
+
+\bibitem{project}
+C. Corti, \emph{Even binary isodual codes of length 20:
+a computational extension of A110861}, GitHub repository and Zenodo archive,
+2026. \url{https://github.com/carcorti/A110861};
+\url{https://doi.org/10.5281/zenodo.xxxxxxxx}.
+Intended release locators; the Zenodo DOI is an author-designated placeholder.
+
+\bibitem{fields}
+J. E. Fields, P. Gaborit, W. C. Huffman and V. Pless,
+\emph{On the classification of extremal even formally self-dual codes
+of lengths 20 and 22}, Discrete Applied Mathematics \textbf{111}
+(2001), nos. 1--2, 75--86.
+\url{https://www.sciencedirect.com/science/article/pii/S0166218X00003450}.
+
+\bibitem{haradaost}
+M. Harada and P. R. J. \"Osterg\aa rd, \emph{Classification of extremal
+formally self-dual even codes of length 22}, Graphs and Combinatorics
+\textbf{18} (2002), no. 3, 507--516.
+\url{https://link.springer.com/article/10.1007/s003730200037}.
+
+\bibitem{oeis860}
+OEIS Foundation Inc., \emph{A110860: Number of even formally self-dual
+(but not self-dual) binary codes of length $2n$ that have the highest
+possible minimal distance}, The On-Line Encyclopedia of Integer
+Sequences. Contributed by N. J. A. Sloane, 19 September 2005.
+\url{https://oeis.org/A110860}. Cached representation consulted
+2 December 2026.
+\end{thebibliography}
+\end{document}

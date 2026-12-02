@@ -1,0 +1,2475 @@
+{
+  "owner": "Luna / Codex; internal maintainer checks, not independent external review",
+  "started_at_utc": "2026-11-28T11:25:59.381754+00:00",
+  "host": "Linux-6.17.0-42-generic-x86_64-with-glibc2.39",
+  "source_sha256": "af53135a5c41072752427cb0a6fbaf039acd9513b6955f81681e8e9d64a55c14",
+  "makefile_sha256": "f107b5a05d8bf6eb2993dc2ae66dee99c47aa995fc5ab781b7d6f0263597b8f7",
+  "executable_sha256": "381043ebd1fcf851930a750c9a97ca97ced41068832c11b0cc7383e0b87db719",
+  "validator_sha256": "1dce9597344dd9d607bea4698638210d2b06a87d8510ee2af3ba33e5cd12a49c",
+  "tests": [
+    {
+      "label": "oracle_n1",
+      "args": [
+        "audit",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"class\":1,\"aut\":\"2\",\"rows\":[3]}\n{\"status\":\"COMPLETE\",\"n\":1,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"1\",\"self_dual\":\"1\",\"formally_self_dual\":\"1\",\"a\":\"0\",\"mass\":\"1\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"1\",\"commits\":0,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.002233071999853564,
+      "pass": true
+    },
+    {
+      "label": "oracle_n2",
+      "args": [
+        "audit",
+        "2"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"class\":1,\"aut\":\"8\",\"rows\":[5,10]}\n{\"status\":\"COMPLETE\",\"n\":2,\"tried\":\"2\",\"accepted\":\"2\",\"ambient\":\"1\",\"self_dual\":\"1\",\"formally_self_dual\":\"1\",\"a\":\"0\",\"mass\":\"3\",\"backend_calls_completed\":\"2\",\"expected_mass\":\"3\",\"commits\":0,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0021249989999887475,
+      "pass": true
+    },
+    {
+      "label": "oracle_n3",
+      "args": [
+        "audit",
+        "3"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"class\":1,\"aut\":\"48\",\"rows\":[9,18,36]}\n{\"class\":2,\"aut\":\"36\",\"rows\":[57,10,12],\"record_hex\":\"0301000001000000390000000a0000000c00000000000000000000000000000000000000000000000000000000000000000000000100040502030000000000000000000000000000000000000000000024000000000000000000000000000000dd7e269b33826d375836ab0779b76b0c77ce37a563deb4989f6110d0342a6ed3\"}\n{\"status\":\"COMPLETE\",\"n\":3,\"tried\":\"9\",\"accepted\":\"7\",\"ambient\":\"2\",\"self_dual\":\"1\",\"formally_self_dual\":\"2\",\"a\":\"1\",\"mass\":\"35\",\"backend_calls_completed\":\"10\",\"expected_mass\":\"35\",\"commits\":0,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0020495170001595397,
+      "pass": true
+    },
+    {
+      "label": "oracle_n4",
+      "args": [
+        "audit",
+        "4"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"class\":1,\"aut\":\"384\",\"rows\":[17,34,68,136]}\n{\"class\":2,\"aut\":\"72\",\"rows\":[209,18,20,40],\"record_hex\":\"0401000001000000d1000000120000001400000028000000000000000000000000000000000000000000000000000000000000000100060307050204000000000000000000000000000000000000000048000000000000000000000000000000d62eb3df9d5f5469de3808e247084f5ae713ee3f6ecad3df3d61231dc2cf41c7\"}\n{\"class\":2,\"aut\":\"576\",\"rows\":[17,18,20,232],\"record_hex\":\"0401000001000000110000001200000014000000e80000000000000000000000000000000000000000000000000000000000000003050600070102040000000000000000000000000000000000000000400200000000000000000000000000006663a8498004ff595b5d2742cdabe513a877bef590753d2ceba6989e80fb20b3\"}\n{\"class\":2,\"aut\":\"64\",\"rows\":[113,178,20,40],\"record_hex\":\"040100000100000071000000b200000014000000280000000000000000000000000000000000000000000000000000000000000002030001060704050000000000000000000000000000000000000000400000000000000000000000000000005abf4688a32ef22450c9b4ccb46619613ec660331eb27547d517a8ffaa9da513\"}\n{\"class\":1,\"aut\":\"1344\",\"rows\":[113,178,212,232]}\n{\"status\":\"COMPLETE\",\"n\":4,\"tried\":\"35\",\"accepted\":\"21\",\"ambient\":\"5\",\"self_dual\":\"2\",\"formally_self_dual\":\"5\",\"a\":\"3\",\"mass\":\"1395\",\"backend_calls_completed\":\"38\",\"expected_mass\":\"1395\",\"commits\":0,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0025288260003435425,
+      "pass": true
+    },
+    {
+      "label": "independent_negative_type3",
+      "args": [
+        "classify",
+        "5",
+        "353",
+        "706",
+        "516",
+        "136",
+        "720"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"class\":3,\"aut\":\"288\",\"rows\":[353,706,516,136,720]}\n",
+      "stderr": "",
+      "wall_seconds": 0.001454951000141591,
+      "pass": true
+    },
+    {
+      "label": "independent_negative_type4",
+      "args": [
+        "classify",
+        "6",
+        "2049",
+        "3906",
+        "3012",
+        "1224",
+        "3152",
+        "3040"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"class\":4,\"aut\":\"64\",\"rows\":[2049,3906,3012,1224,3152,3040]}\n",
+      "stderr": "",
+      "wall_seconds": 0.0009922629997163313,
+      "pass": true
+    },
+    {
+      "label": "bounds",
+      "args": [
+        "bounds"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"n_max\":11,\"mass\":\"4380990637147598617372537398675\",\"mass_bits\":102,\"trial_bound\":\"53833612949269691810273739554918400\",\"trial_bits\":116,\"factorial_22\":\"1124000727777607680000\",\"graph_vertices\":2069,\"dense_graph_bytes_each\":546216,\"wide_serialization\":true}\n",
+      "stderr": "",
+      "wall_seconds": 0.0017668560003585299,
+      "pass": true
+    },
+    {
+      "label": "max_boundary_positive_scale_n10",
+      "args": [
+        "classify",
+        "10",
+        "1025",
+        "2050",
+        "4100",
+        "8200",
+        "16400",
+        "32800",
+        "65600",
+        "131200",
+        "262400",
+        "524800"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"class\":1,\"aut\":\"3715891200\",\"rows\":[1025,2050,4100,8200,16400,32800,65600,131200,262400,524800]}\n",
+      "stderr": "",
+      "wall_seconds": 0.000958950000040204,
+      "pass": true
+    },
+    {
+      "label": "max_boundary_positive_scale_n11",
+      "args": [
+        "classify",
+        "11",
+        "2049",
+        "4098",
+        "8196",
+        "16392",
+        "32784",
+        "65568",
+        "131136",
+        "262272",
+        "524544",
+        "1049088",
+        "2098176"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"class\":1,\"aut\":\"81749606400\",\"rows\":[2049,4098,8196,16392,32784,65568,131136,262272,524544,1049088,2098176]}\n",
+      "stderr": "",
+      "wall_seconds": 0.0011460820001047978,
+      "pass": true
+    },
+    {
+      "label": "n11_nonselfdual_isodual_witness_path",
+      "args": [
+        "classify",
+        "11",
+        "3",
+        "5",
+        "57",
+        "16448",
+        "32896",
+        "65792",
+        "131584",
+        "263168",
+        "526336",
+        "1052672",
+        "2105344"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"class\":2,\"aut\":\"371589120\",\"rows\":[3,5,57,16448,32896,65792,131584,263168,526336,1052672,2105344],\"record_hex\":\"0b010000000000000300000005000000390000004040000080800000000101000002020000040400000808000010100000202000030405000102060708090a0b0c0d0e0f10111213141500000000000000002616000000000000000000000000b0c78f9fe0270f947b2f1f5112357052e798485e6bdd39d1181981f9c9338dae\"}\n",
+      "stderr": "",
+      "wall_seconds": 0.0022402149998015375,
+      "pass": true
+    },
+    {
+      "label": "init_replay1",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/replay1",
+        "1",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.01078163800002585,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/replay1",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":1,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"1\",\"self_dual\":\"1\",\"formally_self_dual\":\"1\",\"a\":\"0\",\"mass\":\"1\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"1\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "n=1 stop=COMPLETE elapsed=0s committed_batches=1 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.01354363199970976,
+      "pass": true
+    },
+    {
+      "label": "native_verify_n1",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/replay1"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":1,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"1\",\"self_dual\":\"1\",\"formally_self_dual\":\"1\",\"a\":\"0\",\"mass\":\"1\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"1\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.00227664400017602,
+      "pass": true
+    },
+    {
+      "label": "init_replay2",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/replay2",
+        "2",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.00884553399964716,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/replay2",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":2,\"tried\":\"2\",\"accepted\":\"2\",\"ambient\":\"1\",\"self_dual\":\"1\",\"formally_self_dual\":\"1\",\"a\":\"0\",\"mass\":\"3\",\"backend_calls_completed\":\"2\",\"expected_mass\":\"3\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "n=2 stop=COMPLETE elapsed=0s committed_batches=1 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.013621258000057423,
+      "pass": true
+    },
+    {
+      "label": "native_verify_n2",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/replay2"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":2,\"tried\":\"2\",\"accepted\":\"2\",\"ambient\":\"1\",\"self_dual\":\"1\",\"formally_self_dual\":\"1\",\"a\":\"0\",\"mass\":\"3\",\"backend_calls_completed\":\"2\",\"expected_mass\":\"3\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0025900519999595417,
+      "pass": true
+    },
+    {
+      "label": "init_replay3",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/replay3",
+        "3",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.009044897999956447,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/replay3",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":3,\"tried\":\"9\",\"accepted\":\"7\",\"ambient\":\"2\",\"self_dual\":\"1\",\"formally_self_dual\":\"2\",\"a\":\"1\",\"mass\":\"35\",\"backend_calls_completed\":\"10\",\"expected_mass\":\"35\",\"commits\":2,\"eta\":null}\n",
+      "stderr": "n=3 stop=COMPLETE elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.020418296000116243,
+      "pass": true
+    },
+    {
+      "label": "native_verify_n3",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/replay3"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":3,\"tried\":\"9\",\"accepted\":\"7\",\"ambient\":\"2\",\"self_dual\":\"1\",\"formally_self_dual\":\"2\",\"a\":\"1\",\"mass\":\"35\",\"backend_calls_completed\":\"10\",\"expected_mass\":\"35\",\"commits\":2,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.002564574000189168,
+      "pass": true
+    },
+    {
+      "label": "init_replay4",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/replay4",
+        "4",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.00979696900003546,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/replay4",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":4,\"tried\":\"35\",\"accepted\":\"21\",\"ambient\":\"5\",\"self_dual\":\"2\",\"formally_self_dual\":\"5\",\"a\":\"3\",\"mass\":\"1395\",\"backend_calls_completed\":\"38\",\"expected_mass\":\"1395\",\"commits\":2,\"eta\":null}\n",
+      "stderr": "n=4 stop=COMPLETE elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.020322987999861652,
+      "pass": true
+    },
+    {
+      "label": "native_verify_n4",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/replay4"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":4,\"tried\":\"35\",\"accepted\":\"21\",\"ambient\":\"5\",\"self_dual\":\"2\",\"formally_self_dual\":\"5\",\"a\":\"3\",\"mass\":\"1395\",\"backend_calls_completed\":\"38\",\"expected_mass\":\"1395\",\"commits\":2,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0024449290003758506,
+      "pass": true
+    },
+    {
+      "label": "init_replay5",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/replay5",
+        "5",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.009251566000330058,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/replay5",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=5 stop=COMPLETE elapsed=0s committed_batches=3 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.028805339999962598,
+      "pass": true
+    },
+    {
+      "label": "native_verify_n5",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/replay5"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0023984419999578677,
+      "pass": true
+    },
+    {
+      "label": "init_replay6",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/replay6",
+        "6",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.008765132000007725,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/replay6",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":6,\"tried\":\"1091\",\"accepted\":\"340\",\"ambient\":\"55\",\"self_dual\":\"3\",\"formally_self_dual\":\"29\",\"a\":\"20\",\"mass\":\"109221651\",\"backend_calls_completed\":\"1117\",\"expected_mass\":\"109221651\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=6 stop=COMPLETE elapsed=0s committed_batches=3 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.0454122810001536,
+      "pass": true
+    },
+    {
+      "label": "native_verify_n6",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/replay6"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":6,\"tried\":\"1091\",\"accepted\":\"340\",\"ambient\":\"55\",\"self_dual\":\"3\",\"formally_self_dual\":\"29\",\"a\":\"20\",\"mass\":\"109221651\",\"backend_calls_completed\":\"1117\",\"expected_mass\":\"109221651\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.003035518000160664,
+      "pass": true
+    },
+    {
+      "label": "init_replay7",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/replay7",
+        "7",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.00877095299983921,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/replay7",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":7,\"tried\":\"10998\",\"accepted\":\"2317\",\"ambient\":\"301\",\"self_dual\":\"4\",\"formally_self_dual\":\"99\",\"a\":\"67\",\"mass\":\"230674393235\",\"backend_calls_completed\":\"11098\",\"expected_mass\":\"230674393235\",\"commits\":5,\"eta\":null}\n",
+      "stderr": "n=7 stop=COMPLETE elapsed=0s committed_batches=5 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.29577027699997416,
+      "pass": true
+    },
+    {
+      "label": "native_verify_n7",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/replay7"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":7,\"tried\":\"10998\",\"accepted\":\"2317\",\"ambient\":\"301\",\"self_dual\":\"4\",\"formally_self_dual\":\"99\",\"a\":\"67\",\"mass\":\"230674393235\",\"backend_calls_completed\":\"11098\",\"expected_mass\":\"230674393235\",\"commits\":5,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.004732503000013821,
+      "pass": true
+    },
+    {
+      "label": "init_replay8",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/replay8",
+        "8",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.009574009999596456,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/replay8",
+        "50",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":8,\"tried\":\"224290\",\"accepted\":\"30310\",\"ambient\":\"3126\",\"self_dual\":\"7\",\"formally_self_dual\":\"914\",\"a\":\"331\",\"mass\":\"1919209135381395\",\"backend_calls_completed\":\"225467\",\"expected_mass\":\"1919209135381395\",\"commits\":64,\"eta\":null}\n",
+      "stderr": "next_unit=3 next_level=14 workers=1 batches=7 elapsed=1s {\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"23993\",\"accepted\":\"2891\",\"ambient\":\"50\",\"self_dual\":\"2\",\"formally_self_dual\":\"17\",\"a\":\"5\",\"mass\":\"15045232927725\",\"backend_calls_completed\":\"24022\",\"expected_mass\":\"1919209135381395\",\"commits\":7,\"eta\":null}\nnext_unit=0 next_level=8 workers=1 batches=16 elapsed=2s {\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"57250\",\"accepted\":\"6742\",\"ambient\":\"293\",\"self_dual\":\"5\",\"formally_self_dual\":\"79\",\"a\":\"36\",\"mass\":\"75396253657725\",\"backend_calls_completed\":\"57383\",\"expected_mass\":\"1919209135381395\",\"commits\":16,\"eta\":null}\nnext_unit=1 next_level=14 workers=1 batches=25 elapsed=3s {\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"89791\",\"accepted\":\"11494\",\"ambient\":\"722\",\"self_dual\":\"7\",\"formally_self_dual\":\"196\",\"a\":\"89\",\"mass\":\"290153764678635\",\"backend_calls_completed\":\"90077\",\"expected_mass\":\"1919209135381395\",\"commits\":25,\"eta\":null}\nnext_unit=0 next_level=8 workers=1 batches=36 elapsed=4s {\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"128523\",\"accepted\":\"15957\",\"ambient\":\"1132\",\"self_dual\":\"7\",\"formally_self_dual\":\"327\",\"a\":\"135\",\"mass\":\"791963381517165\",\"backend_calls_completed\":\"128990\",\"expected_mass\":\"1919209135381395\",\"commits\":36,\"eta\":null}\nnext_unit=2 next_level=8 workers=1 batches=46 elapsed=5s {\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"161287\",\"accepted\":\"21846\",\"ambient\":\"2041\",\"self_dual\":\"7\",\"formally_self_dual\":\"623\",\"a\":\"241\",\"mass\":\"1461398085355065\",\"backend_calls_completed\":\"162094\",\"expected_mass\":\"1919209135381395\",\"commits\":46,\"eta\":null}\nnext_unit=3 next_level=14 workers=1 batches=55 elapsed=6s {\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"194222\",\"accepted\":\"26371\",\"ambient\":\"2638\",\"self_dual\":\"7\",\"formally_self_dual\":\"774\",\"a\":\"285\",\"mass\":\"1632285059693145\",\"backend_calls_completed\":\"195219\",\"expected_mass\":\"1919209135381395\",\"commits\":55,\"eta\":null}\nn=8 stop=COMPLETE elapsed=7s committed_batches=64 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 7.235009748999801,
+      "pass": true
+    },
+    {
+      "label": "native_verify_n8",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/replay8"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":8,\"tried\":\"224290\",\"accepted\":\"30310\",\"ambient\":\"3126\",\"self_dual\":\"7\",\"formally_self_dual\":\"914\",\"a\":\"331\",\"mass\":\"1919209135381395\",\"backend_calls_completed\":\"225467\",\"expected_mass\":\"1919209135381395\",\"commits\":64,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.022249363999890193,
+      "pass": true
+    },
+    {
+      "label": "init_serial",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/serial",
+        "5",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.010361097999975755,
+      "pass": true
+    },
+    {
+      "label": "init_parallel",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/parallel",
+        "5",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.009108057000048575,
+      "pass": true
+    },
+    {
+      "label": "init_segmented",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/segmented",
+        "5",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.009114258000408881,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/serial",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=5 stop=COMPLETE elapsed=0s committed_batches=3 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.02851591599983294,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/parallel",
+        "10",
+        "4",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=5 stop=COMPLETE elapsed=0s committed_batches=3 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.020225334000315343,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/segmented",
+        "10",
+        "2",
+        "23"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":5,\"tried\":\"19\",\"accepted\":\"11\",\"ambient\":\"0\",\"self_dual\":\"0\",\"formally_self_dual\":\"0\",\"a\":\"0\",\"mass\":\"0\",\"backend_calls_completed\":\"19\",\"expected_mass\":\"200787\",\"commits\":2,\"eta\":null}\n",
+      "stderr": "n=5 stop=LIMIT elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.013683123999726376,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/segmented",
+        "10",
+        "2",
+        "23"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":5,\"tried\":\"37\",\"accepted\":\"16\",\"ambient\":\"0\",\"self_dual\":\"0\",\"formally_self_dual\":\"0\",\"a\":\"0\",\"mass\":\"0\",\"backend_calls_completed\":\"40\",\"expected_mass\":\"200787\",\"commits\":4,\"eta\":null}\n",
+      "stderr": "n=5 stop=LIMIT elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.01400892500032569,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/segmented",
+        "10",
+        "2",
+        "23"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":5,\"tried\":\"56\",\"accepted\":\"22\",\"ambient\":\"1\",\"self_dual\":\"0\",\"formally_self_dual\":\"1\",\"a\":\"1\",\"mass\":\"12600\",\"backend_calls_completed\":\"65\",\"expected_mass\":\"200787\",\"commits\":6,\"eta\":null}\n",
+      "stderr": "n=5 stop=LIMIT elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.014112029999978404,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/segmented",
+        "10",
+        "2",
+        "23"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":5,\"tried\":\"72\",\"accepted\":\"27\",\"ambient\":\"3\",\"self_dual\":\"1\",\"formally_self_dual\":\"3\",\"a\":\"2\",\"mass\":\"16695\",\"backend_calls_completed\":\"87\",\"expected_mass\":\"200787\",\"commits\":8,\"eta\":null}\n",
+      "stderr": "n=5 stop=LIMIT elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.014271217999976216,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/segmented",
+        "10",
+        "2",
+        "23"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":5,\"tried\":\"91\",\"accepted\":\"33\",\"ambient\":\"3\",\"self_dual\":\"1\",\"formally_self_dual\":\"3\",\"a\":\"2\",\"mass\":\"16695\",\"backend_calls_completed\":\"109\",\"expected_mass\":\"200787\",\"commits\":10,\"eta\":null}\n",
+      "stderr": "n=5 stop=LIMIT elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.01440808500001367,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/segmented",
+        "10",
+        "2",
+        "23"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":5,\"tried\":\"108\",\"accepted\":\"42\",\"ambient\":\"5\",\"self_dual\":\"2\",\"formally_self_dual\":\"5\",\"a\":\"3\",\"mass\":\"55845\",\"backend_calls_completed\":\"131\",\"expected_mass\":\"200787\",\"commits\":12,\"eta\":null}\n",
+      "stderr": "n=5 stop=LIMIT elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.014668603999780316,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/segmented",
+        "10",
+        "2",
+        "23"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":5,\"tried\":\"122\",\"accepted\":\"47\",\"ambient\":\"6\",\"self_dual\":\"2\",\"formally_self_dual\":\"6\",\"a\":\"4\",\"mass\":\"84195\",\"backend_calls_completed\":\"151\",\"expected_mass\":\"200787\",\"commits\":14,\"eta\":null}\n",
+      "stderr": "n=5 stop=LIMIT elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.01435288099992249,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/segmented",
+        "10",
+        "2",
+        "23"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":5,\"tried\":\"139\",\"accepted\":\"58\",\"ambient\":\"8\",\"self_dual\":\"2\",\"formally_self_dual\":\"8\",\"a\":\"5\",\"mass\":\"97047\",\"backend_calls_completed\":\"172\",\"expected_mass\":\"200787\",\"commits\":16,\"eta\":null}\n",
+      "stderr": "n=5 stop=LIMIT elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.014453328999934456,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/segmented",
+        "10",
+        "2",
+        "23"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":5,\"tried\":\"149\",\"accepted\":\"63\",\"ambient\":\"10\",\"self_dual\":\"2\",\"formally_self_dual\":\"10\",\"a\":\"5\",\"mass\":\"111747\",\"backend_calls_completed\":\"188\",\"expected_mass\":\"200787\",\"commits\":18,\"eta\":null}\n",
+      "stderr": "n=5 stop=LIMIT elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.01412898100033999,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/segmented",
+        "10",
+        "2",
+        "23"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":5,\"tried\":\"165\",\"accepted\":\"71\",\"ambient\":\"12\",\"self_dual\":\"2\",\"formally_self_dual\":\"12\",\"a\":\"6\",\"mass\":\"139047\",\"backend_calls_completed\":\"209\",\"expected_mass\":\"200787\",\"commits\":19,\"eta\":null}\n",
+      "stderr": "n=5 stop=LIMIT elapsed=0s committed_batches=1 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.012602485000115848,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/segmented",
+        "10",
+        "2",
+        "23"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"220\",\"expected_mass\":\"200787\",\"commits\":20,\"eta\":null}\n",
+      "stderr": "n=5 stop=COMPLETE elapsed=0s committed_batches=1 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.014238205999845377,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/serial"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0026799509996635607,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/parallel"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.002568680999956996,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/segmented"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"220\",\"expected_mass\":\"200787\",\"commits\":20,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0021671579997928347,
+      "pass": true
+    },
+    {
+      "label": "verification_chunk_one",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/chunks",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"verification\":\"INCOMPLETE\",\"n\":5,\"verified_records\":1,\"total_records\":8,\"journal_chain\":\"26cee86d344999f3409d6c97ae33a3052eb3d400e5bae009a6af575d7a364b9a\",\"step_limit_seconds\":30}\n",
+      "stderr": "",
+      "wall_seconds": 0.004257090999999491,
+      "pass": true
+    },
+    {
+      "label": "verification_chunk_two",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/chunks",
+        "2"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"verification\":\"INCOMPLETE\",\"n\":5,\"verified_records\":3,\"total_records\":8,\"journal_chain\":\"26cee86d344999f3409d6c97ae33a3052eb3d400e5bae009a6af575d7a364b9a\",\"step_limit_seconds\":30}\n",
+      "stderr": "",
+      "wall_seconds": 0.0041067990000556165,
+      "pass": true
+    },
+    {
+      "label": "verification_chunk_tail_recovery",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/chunks",
+        "3"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"verification\":\"INCOMPLETE\",\"n\":5,\"verified_records\":6,\"total_records\":8,\"journal_chain\":\"26cee86d344999f3409d6c97ae33a3052eb3d400e5bae009a6af575d7a364b9a\",\"step_limit_seconds\":30}\n",
+      "stderr": "",
+      "wall_seconds": 0.0041066789999604225,
+      "pass": true
+    },
+    {
+      "label": "verification_error_preserves_previous_chunks",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/chunks",
+        "1"
+      ],
+      "environment_delta": {
+        "A110861_FAULT": "BACKEND"
+      },
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: positive verification backend failure (no record verdict)\n",
+      "wall_seconds": 0.0021446450000439654,
+      "pass": true
+    },
+    {
+      "label": "verification_chunk_complete",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/chunks",
+        "2"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"verification\":\"COMPLETE\",\"n\":5,\"verified_records\":8,\"total_records\":8,\"journal_chain\":\"26cee86d344999f3409d6c97ae33a3052eb3d400e5bae009a6af575d7a364b9a\",\"step_limit_seconds\":30}\n",
+      "stderr": "",
+      "wall_seconds": 0.003998544999831211,
+      "pass": true
+    },
+    {
+      "label": "full_audit_after_chunked_audit",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/chunks"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0025609270001041295,
+      "pass": true
+    },
+    {
+      "label": "verification_receipt_crash",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/resumed_audit",
+        "2"
+      ],
+      "environment_delta": {
+        "A110861_FAULT": "CRASH_AUDIT"
+      },
+      "returncode": 93,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.003340129999742203,
+      "pass": true
+    },
+    {
+      "label": "verification_receipt_crash_recovery",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/resumed_audit",
+        "2"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"verification\":\"INCOMPLETE\",\"n\":5,\"verified_records\":2,\"total_records\":8,\"journal_chain\":\"26cee86d344999f3409d6c97ae33a3052eb3d400e5bae009a6af575d7a364b9a\",\"step_limit_seconds\":30}\n",
+      "stderr": "",
+      "wall_seconds": 0.003837614000076428,
+      "pass": true
+    },
+    {
+      "label": "verification_receipt_corruption",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/resumed_audit",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: verification range/binding mismatch\n",
+      "wall_seconds": 0.0018689080002332048,
+      "pass": true
+    },
+    {
+      "label": "init_crash_codes",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/crash_codes",
+        "5",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.009159353000086412,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/crash_codes",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": {
+        "A110861_FAULT": "CRASH_CODES"
+      },
+      "returncode": 90,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.006025920999945811,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/crash_codes",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=5 stop=COMPLETE elapsed=0s committed_batches=3 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.029563172000052873,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/crash_codes"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.002197876000082033,
+      "pass": true
+    },
+    {
+      "label": "init_crash_units",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/crash_units",
+        "5",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.008806661000107852,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/crash_units",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": {
+        "A110861_FAULT": "CRASH_UNITS"
+      },
+      "returncode": 91,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.0073900219999814,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/crash_units",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=5 stop=COMPLETE elapsed=0s committed_batches=3 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.0300094900003387,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/crash_units"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0028015580001010676,
+      "pass": true
+    },
+    {
+      "label": "init_crash_journal",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/crash_journal",
+        "5",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.00915235999991637,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/crash_journal",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": {
+        "A110861_FAULT": "CRASH_JOURNAL"
+      },
+      "returncode": 92,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.008283078000204114,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/crash_journal",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=5 stop=COMPLETE elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.02313868300007016,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/crash_journal"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.002545237000049383,
+      "pass": true
+    },
+    {
+      "label": "init_backend",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/backend",
+        "5",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.00883940200037614,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/backend",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": {
+        "A110861_FAULT": "BACKEND"
+      },
+      "returncode": 2,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":5,\"tried\":\"0\",\"accepted\":\"0\",\"ambient\":\"0\",\"self_dual\":\"0\",\"formally_self_dual\":\"0\",\"a\":\"0\",\"mass\":\"0\",\"backend_calls_completed\":\"0\",\"expected_mass\":\"200787\",\"commits\":0,\"eta\":null}\n",
+      "stderr": "n=5 stop=WORKER_ERROR elapsed=0s committed_batches=0 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.009211220999986836,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/backend",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=5 stop=COMPLETE elapsed=0s committed_batches=3 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.027498004999870318,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/backend"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0023937440000736387,
+      "pass": true
+    },
+    {
+      "label": "init_ioerror",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/ioerror",
+        "5",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.009266043000025093,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/ioerror",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": {
+        "A110861_FAULT": "IOERROR"
+      },
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: create durable text: Input/output error\n",
+      "wall_seconds": 0.006435610000153247,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/ioerror",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=5 stop=COMPLETE elapsed=0s committed_batches=3 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.028423893000308453,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/ioerror"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0023075320000316424,
+      "pass": true
+    },
+    {
+      "label": "init_short",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/short",
+        "5",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.009171225000045524,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/short",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": {
+        "A110861_FAULT": "SHORT"
+      },
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=5 stop=COMPLETE elapsed=0s committed_batches=3 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.03771517399991353,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/short"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.003022624000095675,
+      "pass": true
+    },
+    {
+      "label": "init_signal_15",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/signal_15",
+        "8",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.008937386000070546,
+      "pass": true
+    },
+    {
+      "label": "exclusive_lock_contention",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/signal_15",
+        "1",
+        "1",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: exclusive/shared run lock: Resource temporarily unavailable\n",
+      "wall_seconds": 0.0014831640000920743,
+      "pass": true
+    },
+    {
+      "label": "asynchronous_15",
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"13175\",\"accepted\":\"1375\",\"ambient\":\"4\",\"self_dual\":\"1\",\"formally_self_dual\":\"3\",\"a\":\"2\",\"mass\":\"163707268725\",\"backend_calls_completed\":\"13177\",\"expected_mass\":\"1919209135381395\",\"commits\":4,\"eta\":null}\n",
+      "stderr": "n=8 stop=SIGNAL elapsed=0s committed_batches=4 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.19750910499988095,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/signal_15",
+        "10",
+        "1",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"13176\",\"accepted\":\"1376\",\"ambient\":\"4\",\"self_dual\":\"1\",\"formally_self_dual\":\"3\",\"a\":\"2\",\"mass\":\"163707268725\",\"backend_calls_completed\":\"13179\",\"expected_mass\":\"1919209135381395\",\"commits\":5,\"eta\":null}\n",
+      "stderr": "n=8 stop=LIMIT elapsed=0s committed_batches=1 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.012565175999952771,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/signal_15"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"13176\",\"accepted\":\"1376\",\"ambient\":\"4\",\"self_dual\":\"1\",\"formally_self_dual\":\"3\",\"a\":\"2\",\"mass\":\"163707268725\",\"backend_calls_completed\":\"13179\",\"expected_mass\":\"1919209135381395\",\"commits\":5,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.002719243999763421,
+      "pass": true
+    },
+    {
+      "label": "init_signal_9",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/signal_9",
+        "8",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.008718144999875221,
+      "pass": true
+    },
+    {
+      "label": "asynchronous_9",
+      "returncode": -9,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.050809121999918716,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/signal_9",
+        "10",
+        "1",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"0\",\"self_dual\":\"0\",\"formally_self_dual\":\"0\",\"a\":\"0\",\"mass\":\"0\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"1919209135381395\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "n=8 stop=LIMIT elapsed=0s committed_batches=1 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.011910467000234348,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/signal_9"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"0\",\"self_dual\":\"0\",\"formally_self_dual\":\"0\",\"a\":\"0\",\"mass\":\"0\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"1919209135381395\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0023364959997707047,
+      "pass": true
+    },
+    {
+      "label": "init_terminal",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/terminal",
+        "3",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.008920713999941654,
+      "pass": true
+    },
+    {
+      "label": "pty_no_input",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/terminal",
+        "2",
+        "2",
+        "1000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":3,\"tried\":\"9\",\"accepted\":\"7\",\"ambient\":\"2\",\"self_dual\":\"1\",\"formally_self_dual\":\"2\",\"a\":\"1\",\"mass\":\"35\",\"backend_calls_completed\":\"10\",\"expected_mass\":\"35\",\"commits\":2,\"eta\":null}\n",
+      "stderr": "n=3 stop=COMPLETE elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.020193734999793378,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/terminal"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":3,\"tried\":\"9\",\"accepted\":\"7\",\"ambient\":\"2\",\"self_dual\":\"1\",\"formally_self_dual\":\"2\",\"a\":\"1\",\"mass\":\"35\",\"backend_calls_completed\":\"10\",\"expected_mass\":\"35\",\"commits\":2,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0018386809997537057,
+      "pass": true
+    },
+    {
+      "label": "maximum_quota_parameter",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/maxparams",
+        "1",
+        "9223372036854775807"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.014041185999758454,
+      "pass": true
+    },
+    {
+      "label": "maximum_invocation_parameters_on_tiny_complete_domain",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/maxparams",
+        "3500",
+        "4",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":1,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"1\",\"self_dual\":\"1\",\"formally_self_dual\":\"1\",\"a\":\"0\",\"mass\":\"1\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"1\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "n=1 stop=COMPLETE elapsed=0s committed_batches=1 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.02213056999971741,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/maxparams"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":1,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"1\",\"self_dual\":\"1\",\"formally_self_dual\":\"1\",\"a\":\"0\",\"mass\":\"1\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"1\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.002468072999818105,
+      "pass": true
+    },
+    {
+      "label": "empty_positive_set_chunk_audit",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/maxparams",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"verification\":\"COMPLETE\",\"n\":1,\"verified_records\":0,\"total_records\":0,\"journal_chain\":\"937c9e75e22eb01d82cb933bb4e2259cc424c6af7f52258423f71a270196204b\",\"step_limit_seconds\":30}\n",
+      "stderr": "",
+      "wall_seconds": 0.0043584700001702,
+      "pass": true
+    },
+    {
+      "label": "invalid_step_budget",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/maxparams"
+      ],
+      "environment_delta": {
+        "A110861_STEP_SECONDS": "0"
+      },
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: integer outside accepted domain\n",
+      "wall_seconds": 0.0013835580002705683,
+      "pass": true
+    },
+    {
+      "label": "invalid_step_budget",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/maxparams"
+      ],
+      "environment_delta": {
+        "A110861_STEP_SECONDS": "3501"
+      },
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: invalid/out-of-range decimal integer\n",
+      "wall_seconds": 0.0013749509998888243,
+      "pass": true
+    },
+    {
+      "label": "invalid_step_budget",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/maxparams"
+      ],
+      "environment_delta": {
+        "A110861_STEP_SECONDS": "+2"
+      },
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: invalid/out-of-range decimal integer\n",
+      "wall_seconds": 0.001154988000052981,
+      "pass": true
+    },
+    {
+      "label": "maximum_step_budget",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/maxparams",
+        "1",
+        "1",
+        "1"
+      ],
+      "environment_delta": {
+        "A110861_STEP_SECONDS": "3500"
+      },
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":1,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"1\",\"self_dual\":\"1\",\"formally_self_dual\":\"1\",\"a\":\"0\",\"mass\":\"1\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"1\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "n=1 stop=COMPLETE elapsed=0s committed_batches=0 step_limit=3500s ETA=UNKNOWN\n",
+      "wall_seconds": 0.011239726999974664,
+      "pass": true
+    },
+    {
+      "label": "no_clobber",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/serial",
+        "5",
+        "1048576"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: initialize requires a new directory (no-clobber): File exists\n",
+      "wall_seconds": 0.0013243660000625823,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/invalid",
+        "0",
+        "1048576"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: integer outside accepted domain\n",
+      "wall_seconds": 0.000824748000013642,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/invalid",
+        "12",
+        "1048576"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: invalid/out-of-range decimal integer\n",
+      "wall_seconds": 0.0010576149998087203,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/invalid",
+        "-1",
+        "1048576"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: invalid/out-of-range decimal integer\n",
+      "wall_seconds": 0.0010168889998567465,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/invalid",
+        "+5",
+        "1048576"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: invalid/out-of-range decimal integer\n",
+      "wall_seconds": 0.0010420260000501003,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/invalid",
+        " 5",
+        "1048576"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: invalid/out-of-range decimal integer\n",
+      "wall_seconds": 0.0008693519998814736,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/serial",
+        "1",
+        "0",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: integer outside accepted domain\n",
+      "wall_seconds": 0.0011965959997723985,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/serial",
+        "1",
+        "5",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: invalid/out-of-range decimal integer\n",
+      "wall_seconds": 0.0008802020001894562,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/serial",
+        "3501",
+        "1",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: invalid/out-of-range decimal integer\n",
+      "wall_seconds": 0.0008349169997927675,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/serial",
+        "1",
+        "1",
+        "0"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: integer outside accepted domain\n",
+      "wall_seconds": 0.0011315940000713454,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/serial",
+        "1",
+        "1",
+        "1",
+        "extra"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "Usage:\n  a110861 init NEW_ROOT N QUOTA_BYTES\n  a110861 next ROOT SECONDS WORKERS MAX_STEPS\n  a110861 verify ROOT [MAX_RECORDS]\n  a110861 audit N  (1..4, definition-oracle export)\n  a110861 classify N ROW_MASK...  (fixed-input diagnostic)\n  a110861 bounds\nDomain: n=1..11. next: seconds 1..3500, workers 1..4, steps 1..1E12.\nMAX_STEPS caps allocated steps, including unused worker reservations.\nA110861_STEP_SECONDS=1..3500 (default30), bounded by invocation deadline.\nBoth verify modes use a cooperative 3500s budget, including rehash.\nSynchronous I/O may overrun; chunk progress requires rehash to fit.\nAn admitted audit receipt finishes durably despite later cancellation.\nChunked verify writes one consolidated audit.tsv; full verify is read-only.\n",
+      "wall_seconds": 0.0010959169999296137,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "audit",
+        "5"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: invalid/out-of-range decimal integer\n",
+      "wall_seconds": 0.0011223870001231262,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "bounds",
+        "extra"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "Usage:\n  a110861 init NEW_ROOT N QUOTA_BYTES\n  a110861 next ROOT SECONDS WORKERS MAX_STEPS\n  a110861 verify ROOT [MAX_RECORDS]\n  a110861 audit N  (1..4, definition-oracle export)\n  a110861 classify N ROW_MASK...  (fixed-input diagnostic)\n  a110861 bounds\nDomain: n=1..11. next: seconds 1..3500, workers 1..4, steps 1..1E12.\nMAX_STEPS caps allocated steps, including unused worker reservations.\nA110861_STEP_SECONDS=1..3500 (default30), bounded by invocation deadline.\nBoth verify modes use a cooperative 3500s budget, including rehash.\nSynchronous I/O may overrun; chunk progress requires rehash to fit.\nAn admitted audit receipt finishes durably despite later cancellation.\nChunked verify writes one consolidated audit.tsv; full verify is read-only.\n",
+      "wall_seconds": 0.0009820630002650432,
+      "pass": true
+    },
+    {
+      "label": "invalid_cli",
+      "args": [
+        "unknown"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "Usage:\n  a110861 init NEW_ROOT N QUOTA_BYTES\n  a110861 next ROOT SECONDS WORKERS MAX_STEPS\n  a110861 verify ROOT [MAX_RECORDS]\n  a110861 audit N  (1..4, definition-oracle export)\n  a110861 classify N ROW_MASK...  (fixed-input diagnostic)\n  a110861 bounds\nDomain: n=1..11. next: seconds 1..3500, workers 1..4, steps 1..1E12.\nMAX_STEPS caps allocated steps, including unused worker reservations.\nA110861_STEP_SECONDS=1..3500 (default30), bounded by invocation deadline.\nBoth verify modes use a cooperative 3500s budget, including rehash.\nSynchronous I/O may overrun; chunk progress requires rehash to fit.\nAn admitted audit receipt finishes durably despite later cancellation.\nChunked verify writes one consolidated audit.tsv; full verify is read-only.\n",
+      "wall_seconds": 0.0010193839998464682,
+      "pass": true
+    },
+    {
+      "label": "init_boundary11",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/boundary11",
+        "11",
+        "67108864"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.010511189999760973,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/boundary11",
+        "10",
+        "1",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":11,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"0\",\"self_dual\":\"0\",\"formally_self_dual\":\"0\",\"a\":\"0\",\"mass\":\"0\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"4380990637147598617372537398675\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "n=11 stop=LIMIT elapsed=0s committed_batches=1 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.013464123000176187,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/boundary11"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":11,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"0\",\"self_dual\":\"0\",\"formally_self_dual\":\"0\",\"a\":\"0\",\"mass\":\"0\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"4380990637147598617372537398675\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.00223049699980038,
+      "pass": true
+    },
+    {
+      "label": "chunk_audit_requires_complete_generation",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/boundary11",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: chunked audit requires completed native enumeration\n",
+      "wall_seconds": 0.0022207380002328136,
+      "pass": true
+    },
+    {
+      "label": "corrupt_journal.tsv",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/corrupt_journal_tsv"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: journal chain/range mismatch\n",
+      "wall_seconds": 0.002193887999965227,
+      "pass": true
+    },
+    {
+      "label": "corrupt_codes.bin",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/corrupt_codes_bin"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: committed positive range hash\n",
+      "wall_seconds": 0.0020782809997399454,
+      "pass": true
+    },
+    {
+      "label": "corrupt_units.bin",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/corrupt_units_bin"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: committed unit snapshot\n",
+      "wall_seconds": 0.0023720730000604817,
+      "pass": true
+    },
+    {
+      "label": "corrupt_result.json",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/corrupt_result_json"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: immutable plan/binding mismatch\n",
+      "wall_seconds": 0.002582477000032668,
+      "pass": true
+    },
+    {
+      "label": "malformed_plan_number",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/plan_0"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: integer outside accepted domain\n",
+      "wall_seconds": 0.0011501190001581563,
+      "pass": true
+    },
+    {
+      "label": "malformed_plan_number",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/plan_-5"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: empty decimal integer\n",
+      "wall_seconds": 0.0012134670000705228,
+      "pass": true
+    },
+    {
+      "label": "malformed_plan_number",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/plan_12"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: invalid/out-of-range decimal integer\n",
+      "wall_seconds": 0.0008363599999938742,
+      "pass": true
+    },
+    {
+      "label": "malformed_plan_number",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/plan_184467440737095516160000"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: plan integer width\n",
+      "wall_seconds": 0.001057694999872183,
+      "pass": true
+    },
+    {
+      "label": "malformed_plan_number",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/plan_5_0"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: plan grammar\n",
+      "wall_seconds": 0.0010692070000004605,
+      "pass": true
+    },
+    {
+      "label": "read_only_tail_rejection",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/tail"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: uncommitted tails: next invocation must recover first\n",
+      "wall_seconds": 0.0022573769997507043,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/tail",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=5 stop=COMPLETE elapsed=0s committed_batches=0 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.022766483999930642,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/tail"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0019834730001093703,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/cache",
+        "10",
+        "1",
+        "1000000000000"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=5 stop=COMPLETE elapsed=0s committed_batches=0 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.03662324399965655,
+      "pass": true
+    },
+    {
+      "label": "verify",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/cache"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":5,\"tried\":\"172\",\"accepted\":\"76\",\"ambient\":\"14\",\"self_dual\":\"2\",\"formally_self_dual\":\"14\",\"a\":\"8\",\"mass\":\"200787\",\"backend_calls_completed\":\"184\",\"expected_mass\":\"200787\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0023513339997407456,
+      "pass": true
+    },
+    {
+      "label": "quota_fixture_init",
+      "args": [
+        "init",
+        "/tmp/a110861-validation-llgyjvnk/quota",
+        "8",
+        "1048576"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.025516656000036164,
+      "pass": true
+    },
+    {
+      "label": "next",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/quota",
+        "10",
+        "1",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"0\",\"self_dual\":\"0\",\"formally_self_dual\":\"0\",\"a\":\"0\",\"mass\":\"0\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"1919209135381395\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "n=8 stop=LIMIT elapsed=0s committed_batches=1 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.027074641000126576,
+      "pass": true
+    },
+    {
+      "label": "synthetic_quota_exhaustion",
+      "args": [
+        "next",
+        "/tmp/a110861-validation-llgyjvnk/quota",
+        "5",
+        "1",
+        "1"
+      ],
+      "environment_delta": null,
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "a110861: ERROR: configured cumulative storage quota: No space left on device\n",
+      "wall_seconds": 0.013573988999723952,
+      "pass": true
+    },
+    {
+      "label": "quota_failure_preserves_valid_prefix",
+      "args": [
+        "verify",
+        "/tmp/a110861-validation-llgyjvnk/quota"
+      ],
+      "environment_delta": null,
+      "returncode": 0,
+      "stdout": "{\"status\":\"INCOMPLETE\",\"n\":8,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"0\",\"self_dual\":\"0\",\"formally_self_dual\":\"0\",\"a\":\"0\",\"mass\":\"0\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"1919209135381395\",\"commits\":1330,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0056484420001652325,
+      "pass": true
+    }
+  ],
+  "limits": {
+    "native_command_seconds_max": 60,
+    "total_native_wall_seconds_max": 240,
+    "replay_n_max": 8,
+    "full_independent_set_oracle_n_max": 4,
+    "n9": "NOT_EXECUTED",
+    "origin": "Assistant-selected development limits under current implementation mandate"
+  },
+  "charged_native_wall_seconds": 8.942036589999589,
+  "oracle": [
+    {
+      "n": 1,
+      "labelled_spaces": 1,
+      "class_count": 1,
+      "classes": [
+        {
+          "rows": [
+            3
+          ],
+          "orbit_size": 1,
+          "aut": 2,
+          "class": 1
+        }
+      ],
+      "wall_seconds": 0.002458735999880446,
+      "set_comparison": "PASS: complete, no duplicate native orbit, all native groups/classifications agree"
+    },
+    {
+      "n": 2,
+      "labelled_spaces": 3,
+      "class_count": 1,
+      "classes": [
+        {
+          "rows": [
+            15,
+            3
+          ],
+          "orbit_size": 3,
+          "aut": 8,
+          "class": 1
+        }
+      ],
+      "wall_seconds": 0.0023784939999131893,
+      "set_comparison": "PASS: complete, no duplicate native orbit, all native groups/classifications agree"
+    },
+    {
+      "n": 3,
+      "labelled_spaces": 35,
+      "class_count": 2,
+      "classes": [
+        {
+          "rows": [
+            63,
+            5,
+            6
+          ],
+          "orbit_size": 20,
+          "aut": 36,
+          "class": 2
+        },
+        {
+          "rows": [
+            63,
+            3,
+            12
+          ],
+          "orbit_size": 15,
+          "aut": 48,
+          "class": 1
+        }
+      ],
+      "wall_seconds": 0.002673538000180997,
+      "set_comparison": "PASS: complete, no duplicate native orbit, all native groups/classifications agree"
+    },
+    {
+      "n": 4,
+      "labelled_spaces": 1395,
+      "class_count": 5,
+      "classes": [
+        {
+          "rows": [
+            255,
+            9,
+            10,
+            12
+          ],
+          "orbit_size": 70,
+          "aut": 576,
+          "class": 2
+        },
+        {
+          "rows": [
+            255,
+            5,
+            6,
+            24
+          ],
+          "orbit_size": 560,
+          "aut": 72,
+          "class": 2
+        },
+        {
+          "rows": [
+            255,
+            3,
+            12,
+            48
+          ],
+          "orbit_size": 105,
+          "aut": 384,
+          "class": 1
+        },
+        {
+          "rows": [
+            255,
+            57,
+            58,
+            12
+          ],
+          "orbit_size": 630,
+          "aut": 64,
+          "class": 2
+        },
+        {
+          "rows": [
+            255,
+            153,
+            170,
+            60
+          ],
+          "orbit_size": 30,
+          "aut": 1344,
+          "class": 1
+        }
+      ],
+      "wall_seconds": 0.022232131000237132,
+      "set_comparison": "PASS: complete, no duplicate native orbit, all native groups/classifications agree"
+    }
+  ],
+  "negative_fixtures": [
+    {
+      "n": 5,
+      "rows": [
+        353,
+        706,
+        516,
+        136,
+        720
+      ],
+      "class": 3,
+      "oracle": "exhaustive information-set equivalence rejection"
+    },
+    {
+      "n": 6,
+      "rows": [
+        2049,
+        3906,
+        3012,
+        1224,
+        3152,
+        3040
+      ],
+      "class": 4,
+      "oracle": "unequal histograms"
+    }
+  ],
+  "replay": [
+    {
+      "n": 1,
+      "result": {
+        "status": "COMPLETE",
+        "n": 1,
+        "tried": "1",
+        "accepted": "1",
+        "ambient": "1",
+        "self_dual": "1",
+        "formally_self_dual": "1",
+        "a": "0",
+        "mass": "1",
+        "backend_calls_completed": "1",
+        "expected_mass": "1",
+        "commits": 1,
+        "eta": null
+      },
+      "independent_positive_audit": {
+        "n": 1,
+        "positive_records": 0,
+        "bytes": 0,
+        "scope": "Streaming exact positive membership/duality witnesses and stream hashes; labelled-duplicate test only n<=4; no large independent omission, inequivalence or aut-order claim."
+      }
+    },
+    {
+      "n": 2,
+      "result": {
+        "status": "COMPLETE",
+        "n": 2,
+        "tried": "2",
+        "accepted": "2",
+        "ambient": "1",
+        "self_dual": "1",
+        "formally_self_dual": "1",
+        "a": "0",
+        "mass": "3",
+        "backend_calls_completed": "2",
+        "expected_mass": "3",
+        "commits": 1,
+        "eta": null
+      },
+      "independent_positive_audit": {
+        "n": 2,
+        "positive_records": 0,
+        "bytes": 0,
+        "scope": "Streaming exact positive membership/duality witnesses and stream hashes; labelled-duplicate test only n<=4; no large independent omission, inequivalence or aut-order claim."
+      }
+    },
+    {
+      "n": 3,
+      "result": {
+        "status": "COMPLETE",
+        "n": 3,
+        "tried": "9",
+        "accepted": "7",
+        "ambient": "2",
+        "self_dual": "1",
+        "formally_self_dual": "2",
+        "a": "1",
+        "mass": "35",
+        "backend_calls_completed": "10",
+        "expected_mass": "35",
+        "commits": 2,
+        "eta": null
+      },
+      "independent_positive_audit": {
+        "n": 3,
+        "positive_records": 1,
+        "bytes": 128,
+        "scope": "Streaming exact positive membership/duality witnesses and stream hashes; labelled-duplicate test only n<=4; no large independent omission, inequivalence or aut-order claim."
+      }
+    },
+    {
+      "n": 4,
+      "result": {
+        "status": "COMPLETE",
+        "n": 4,
+        "tried": "35",
+        "accepted": "21",
+        "ambient": "5",
+        "self_dual": "2",
+        "formally_self_dual": "5",
+        "a": "3",
+        "mass": "1395",
+        "backend_calls_completed": "38",
+        "expected_mass": "1395",
+        "commits": 2,
+        "eta": null
+      },
+      "independent_positive_audit": {
+        "n": 4,
+        "positive_records": 3,
+        "bytes": 384,
+        "scope": "Streaming exact positive membership/duality witnesses and stream hashes; labelled-duplicate test only n<=4; no large independent omission, inequivalence or aut-order claim."
+      }
+    },
+    {
+      "n": 5,
+      "result": {
+        "status": "COMPLETE",
+        "n": 5,
+        "tried": "172",
+        "accepted": "76",
+        "ambient": "14",
+        "self_dual": "2",
+        "formally_self_dual": "14",
+        "a": "8",
+        "mass": "200787",
+        "backend_calls_completed": "184",
+        "expected_mass": "200787",
+        "commits": 3,
+        "eta": null
+      },
+      "independent_positive_audit": {
+        "n": 5,
+        "positive_records": 8,
+        "bytes": 1024,
+        "scope": "Streaming exact positive membership/duality witnesses and stream hashes; labelled-duplicate test only n<=4; no large independent omission, inequivalence or aut-order claim."
+      }
+    },
+    {
+      "n": 6,
+      "result": {
+        "status": "COMPLETE",
+        "n": 6,
+        "tried": "1091",
+        "accepted": "340",
+        "ambient": "55",
+        "self_dual": "3",
+        "formally_self_dual": "29",
+        "a": "20",
+        "mass": "109221651",
+        "backend_calls_completed": "1117",
+        "expected_mass": "109221651",
+        "commits": 3,
+        "eta": null
+      },
+      "independent_positive_audit": {
+        "n": 6,
+        "positive_records": 20,
+        "bytes": 2560,
+        "scope": "Streaming exact positive membership/duality witnesses and stream hashes; labelled-duplicate test only n<=4; no large independent omission, inequivalence or aut-order claim."
+      }
+    },
+    {
+      "n": 7,
+      "result": {
+        "status": "COMPLETE",
+        "n": 7,
+        "tried": "10998",
+        "accepted": "2317",
+        "ambient": "301",
+        "self_dual": "4",
+        "formally_self_dual": "99",
+        "a": "67",
+        "mass": "230674393235",
+        "backend_calls_completed": "11098",
+        "expected_mass": "230674393235",
+        "commits": 5,
+        "eta": null
+      },
+      "independent_positive_audit": {
+        "n": 7,
+        "positive_records": 67,
+        "bytes": 8576,
+        "scope": "Streaming exact positive membership/duality witnesses and stream hashes; labelled-duplicate test only n<=4; no large independent omission, inequivalence or aut-order claim."
+      }
+    },
+    {
+      "n": 8,
+      "result": {
+        "status": "COMPLETE",
+        "n": 8,
+        "tried": "224290",
+        "accepted": "30310",
+        "ambient": "3126",
+        "self_dual": "7",
+        "formally_self_dual": "914",
+        "a": "331",
+        "mass": "1919209135381395",
+        "backend_calls_completed": "225467",
+        "expected_mass": "1919209135381395",
+        "commits": 64,
+        "eta": null
+      },
+      "independent_positive_audit": {
+        "n": 8,
+        "positive_records": 331,
+        "bytes": 42368,
+        "scope": "Streaming exact positive membership/duality witnesses and stream hashes; labelled-duplicate test only n<=4; no large independent omission, inequivalence or aut-order claim."
+      }
+    }
+  ],
+  "parallel_segment_equivalence": "PASS: scientific counters and exact positive-record sets; backend cache-call/commit counts intentionally depend on segmentation.",
+  "status": "PASS",
+  "completed_at_utc": "2026-11-28T11:26:08.696574+00:00"
+}

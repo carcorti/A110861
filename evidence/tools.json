@@ -1,0 +1,354 @@
+{
+  "owner": "Luna / Codex; authorized current candidate checks",
+  "source_sha256": "af53135a5c41072752427cb0a6fbaf039acd9513b6955f81681e8e9d64a55c14",
+  "makefile_sha256": "f107b5a05d8bf6eb2993dc2ae66dee99c47aa995fc5ab781b7d6f0263597b8f7",
+  "checks": [
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wshadow",
+        "-Wconversion",
+        "-Wdouble-promotion",
+        "-Wformat=2",
+        "-Wstrict-prototypes",
+        "-Werror",
+        "-std=c17",
+        "-DWORDSIZE=64",
+        "-isystem",
+        "/home/carlo/MATH/OEIS/A110861/src/.dep",
+        "-DSOURCE_SHA=\"af53135a5c41072752427cb0a6fbaf039acd9513b6955f81681e8e9d64a55c14\"",
+        "-DMAKE_SHA=\"f107b5a05d8bf6eb2993dc2ae66dee99c47aa995fc5ab781b7d6f0263597b8f7\"",
+        "-DBACKEND_SHA=\"1197e4f201d319fd6b8b7b76b55f8397793244396716e2758fcad84cee7f6bcb\"",
+        "/home/carlo/MATH/OEIS/A110861/src/a110861.c",
+        "/home/carlo/MATH/OEIS/A110861/src/.dep/nauty.a",
+        "-lcrypto",
+        "-lm",
+        "-o",
+        "/tmp/a110861-tools7-yjfrg7ge/gcc"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.6060215219999918
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/gcc",
+        "audit",
+        "4"
+      ],
+      "rc": 0,
+      "stdout": "{\"class\":1,\"aut\":\"384\",\"rows\":[17,34,68,136]}\n{\"class\":2,\"aut\":\"72\",\"rows\":[209,18,20,40],\"record_hex\":\"0401000001000000d1000000120000001400000028000000000000000000000000000000000000000000000000000000000000000100060307050204000000000000000000000000000000000000000048000000000000000000000000000000d62eb3df9d5f5469de3808e247084f5ae713ee3f6ecad3df3d61231dc2cf41c7\"}\n{\"class\":2,\"aut\":\"576\",\"rows\":[17,18,20,232],\"record_hex\":\"0401000001000000110000001200000014000000e80000000000000000000000000000000000000000000000000000000000000003050600070102040000000000000000000000000000000000000000400200000000000000000000000000006663a8498004ff595b5d2742cdabe513a877bef590753d2ceba6989e80fb20b3\"}\n{\"class\":2,\"aut\":\"64\",\"rows\":[113,178,20,40],\"record_hex\":\"040100000100000071000000b200000014000000280000000000000000000000000000000000000000000000000000000000000002030001060704050000000000000000000000000000000000000000400000000000000000000000000000005abf4688a32ef22450c9b4ccb46619613ec660331eb27547d517a8ffaa9da513\"}\n{\"class\":1,\"aut\":\"1344\",\"rows\":[113,178,212,232]}\n{\"status\":\"COMPLETE\",\"n\":4,\"tried\":\"35\",\"accepted\":\"21\",\"ambient\":\"5\",\"self_dual\":\"2\",\"formally_self_dual\":\"5\",\"a\":\"3\",\"mass\":\"1395\",\"backend_calls_completed\":\"38\",\"expected_mass\":\"1395\",\"commits\":0,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0024203429998124193
+    },
+    {
+      "command": [
+        "clang",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wshadow",
+        "-Wconversion",
+        "-Wdouble-promotion",
+        "-Wformat=2",
+        "-Wstrict-prototypes",
+        "-Werror",
+        "-std=c17",
+        "-DWORDSIZE=64",
+        "-isystem",
+        "/home/carlo/MATH/OEIS/A110861/src/.dep",
+        "-DSOURCE_SHA=\"af53135a5c41072752427cb0a6fbaf039acd9513b6955f81681e8e9d64a55c14\"",
+        "-DMAKE_SHA=\"f107b5a05d8bf6eb2993dc2ae66dee99c47aa995fc5ab781b7d6f0263597b8f7\"",
+        "-DBACKEND_SHA=\"1197e4f201d319fd6b8b7b76b55f8397793244396716e2758fcad84cee7f6bcb\"",
+        "/home/carlo/MATH/OEIS/A110861/src/a110861.c",
+        "/home/carlo/MATH/OEIS/A110861/src/.dep/nauty.a",
+        "-lcrypto",
+        "-lm",
+        "-o",
+        "/tmp/a110861-tools7-yjfrg7ge/clang"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.5984072599999308
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/clang",
+        "audit",
+        "4"
+      ],
+      "rc": 0,
+      "stdout": "{\"class\":1,\"aut\":\"384\",\"rows\":[17,34,68,136]}\n{\"class\":2,\"aut\":\"72\",\"rows\":[209,18,20,40],\"record_hex\":\"0401000001000000d1000000120000001400000028000000000000000000000000000000000000000000000000000000000000000100060307050204000000000000000000000000000000000000000048000000000000000000000000000000d62eb3df9d5f5469de3808e247084f5ae713ee3f6ecad3df3d61231dc2cf41c7\"}\n{\"class\":2,\"aut\":\"576\",\"rows\":[17,18,20,232],\"record_hex\":\"0401000001000000110000001200000014000000e80000000000000000000000000000000000000000000000000000000000000003050600070102040000000000000000000000000000000000000000400200000000000000000000000000006663a8498004ff595b5d2742cdabe513a877bef590753d2ceba6989e80fb20b3\"}\n{\"class\":2,\"aut\":\"64\",\"rows\":[113,178,20,40],\"record_hex\":\"040100000100000071000000b200000014000000280000000000000000000000000000000000000000000000000000000000000002030001060704050000000000000000000000000000000000000000400000000000000000000000000000005abf4688a32ef22450c9b4ccb46619613ec660331eb27547d517a8ffaa9da513\"}\n{\"class\":1,\"aut\":\"1344\",\"rows\":[113,178,212,232]}\n{\"status\":\"COMPLETE\",\"n\":4,\"tried\":\"35\",\"accepted\":\"21\",\"ambient\":\"5\",\"self_dual\":\"2\",\"formally_self_dual\":\"5\",\"a\":\"3\",\"mass\":\"1395\",\"backend_calls_completed\":\"38\",\"expected_mass\":\"1395\",\"commits\":0,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.0023751079997964553
+    },
+    {
+      "command": [
+        "gcc",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wshadow",
+        "-Wconversion",
+        "-Wdouble-promotion",
+        "-Wformat=2",
+        "-Wstrict-prototypes",
+        "-Werror",
+        "-std=c17",
+        "-DWORDSIZE=64",
+        "-isystem",
+        "/home/carlo/MATH/OEIS/A110861/src/.dep",
+        "-DSOURCE_SHA=\"af53135a5c41072752427cb0a6fbaf039acd9513b6955f81681e8e9d64a55c14\"",
+        "-DMAKE_SHA=\"f107b5a05d8bf6eb2993dc2ae66dee99c47aa995fc5ab781b7d6f0263597b8f7\"",
+        "-DBACKEND_SHA=\"1197e4f201d319fd6b8b7b76b55f8397793244396716e2758fcad84cee7f6bcb\"",
+        "/home/carlo/MATH/OEIS/A110861/src/a110861.c",
+        "/home/carlo/MATH/OEIS/A110861/src/.dep/nauty.a",
+        "-lcrypto",
+        "-lm",
+        "-o",
+        "/tmp/a110861-tools7-yjfrg7ge/san"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 1.124888800000008
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "init",
+        "/tmp/a110861-tools7-yjfrg7ge/r1",
+        "1",
+        "16777216"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.021772367999801645
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "next",
+        "/tmp/a110861-tools7-yjfrg7ge/r1",
+        "10",
+        "3",
+        "1000000000000"
+      ],
+      "rc": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":1,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"1\",\"self_dual\":\"1\",\"formally_self_dual\":\"1\",\"a\":\"0\",\"mass\":\"1\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"1\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "n=1 stop=COMPLETE elapsed=0s committed_batches=1 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.030647395999949367
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "verify",
+        "/tmp/a110861-tools7-yjfrg7ge/r1"
+      ],
+      "rc": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":1,\"tried\":\"1\",\"accepted\":\"1\",\"ambient\":\"1\",\"self_dual\":\"1\",\"formally_self_dual\":\"1\",\"a\":\"0\",\"mass\":\"1\",\"backend_calls_completed\":\"1\",\"expected_mass\":\"1\",\"commits\":1,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.011712354999872332
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "verify",
+        "/tmp/a110861-tools7-yjfrg7ge/r1",
+        "100"
+      ],
+      "rc": 0,
+      "stdout": "{\"verification\":\"COMPLETE\",\"n\":1,\"verified_records\":0,\"total_records\":0,\"journal_chain\":\"0df9618cc03fd4bb492fcb21f85e1539d48c63e4fb3a5817d150f178d552aa1d\",\"step_limit_seconds\":30}\n",
+      "stderr": "",
+      "wall_seconds": 0.013948462000371364
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "verify",
+        "/tmp/a110861-tools7-yjfrg7ge/r1",
+        "100"
+      ],
+      "rc": 0,
+      "stdout": "{\"verification\":\"COMPLETE\",\"n\":1,\"verified_records\":0,\"total_records\":0,\"journal_chain\":\"0df9618cc03fd4bb492fcb21f85e1539d48c63e4fb3a5817d150f178d552aa1d\",\"step_limit_seconds\":30}\n",
+      "stderr": "",
+      "wall_seconds": 0.013552409000112675
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "init",
+        "/tmp/a110861-tools7-yjfrg7ge/r3",
+        "3",
+        "16777216"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.01985902599972178
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "next",
+        "/tmp/a110861-tools7-yjfrg7ge/r3",
+        "10",
+        "3",
+        "1000000000000"
+      ],
+      "rc": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":3,\"tried\":\"9\",\"accepted\":\"7\",\"ambient\":\"2\",\"self_dual\":\"1\",\"formally_self_dual\":\"2\",\"a\":\"1\",\"mass\":\"35\",\"backend_calls_completed\":\"10\",\"expected_mass\":\"35\",\"commits\":2,\"eta\":null}\n",
+      "stderr": "n=3 stop=COMPLETE elapsed=0s committed_batches=2 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.028279121000196028
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "verify",
+        "/tmp/a110861-tools7-yjfrg7ge/r3"
+      ],
+      "rc": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":3,\"tried\":\"9\",\"accepted\":\"7\",\"ambient\":\"2\",\"self_dual\":\"1\",\"formally_self_dual\":\"2\",\"a\":\"1\",\"mass\":\"35\",\"backend_calls_completed\":\"10\",\"expected_mass\":\"35\",\"commits\":2,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.011992470000222966
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "verify",
+        "/tmp/a110861-tools7-yjfrg7ge/r3",
+        "100"
+      ],
+      "rc": 0,
+      "stdout": "{\"verification\":\"COMPLETE\",\"n\":3,\"verified_records\":1,\"total_records\":1,\"journal_chain\":\"f3df1ed82c556796141a88e7f4e7f09c18d8ca3bc32065cc18f44dd5d41b854a\",\"step_limit_seconds\":30}\n",
+      "stderr": "",
+      "wall_seconds": 0.015378186000361893
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "verify",
+        "/tmp/a110861-tools7-yjfrg7ge/r3",
+        "100"
+      ],
+      "rc": 0,
+      "stdout": "{\"verification\":\"COMPLETE\",\"n\":3,\"verified_records\":1,\"total_records\":1,\"journal_chain\":\"f3df1ed82c556796141a88e7f4e7f09c18d8ca3bc32065cc18f44dd5d41b854a\",\"step_limit_seconds\":30}\n",
+      "stderr": "",
+      "wall_seconds": 0.014876843999900302
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "init",
+        "/tmp/a110861-tools7-yjfrg7ge/r6",
+        "6",
+        "16777216"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.019963563000146678
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "next",
+        "/tmp/a110861-tools7-yjfrg7ge/r6",
+        "10",
+        "3",
+        "1000000000000"
+      ],
+      "rc": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":6,\"tried\":\"1091\",\"accepted\":\"340\",\"ambient\":\"55\",\"self_dual\":\"3\",\"formally_self_dual\":\"29\",\"a\":\"20\",\"mass\":\"109221651\",\"backend_calls_completed\":\"1117\",\"expected_mass\":\"109221651\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "n=6 stop=COMPLETE elapsed=0s committed_batches=3 step_limit=30s ETA=UNKNOWN\n",
+      "wall_seconds": 0.04243365999991511
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "verify",
+        "/tmp/a110861-tools7-yjfrg7ge/r6"
+      ],
+      "rc": 0,
+      "stdout": "{\"status\":\"COMPLETE\",\"n\":6,\"tried\":\"1091\",\"accepted\":\"340\",\"ambient\":\"55\",\"self_dual\":\"3\",\"formally_self_dual\":\"29\",\"a\":\"20\",\"mass\":\"109221651\",\"backend_calls_completed\":\"1117\",\"expected_mass\":\"109221651\",\"commits\":3,\"eta\":null}\n",
+      "stderr": "",
+      "wall_seconds": 0.014486421999663435
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "verify",
+        "/tmp/a110861-tools7-yjfrg7ge/r6",
+        "100"
+      ],
+      "rc": 0,
+      "stdout": "{\"verification\":\"COMPLETE\",\"n\":6,\"verified_records\":20,\"total_records\":20,\"journal_chain\":\"dcbefeca3e7c4fbe3890aed911a0a9dcd9a542175e106cdbcb116a0e6cbc39df\",\"step_limit_seconds\":30}\n",
+      "stderr": "",
+      "wall_seconds": 0.016416906000358722
+    },
+    {
+      "command": [
+        "/tmp/a110861-tools7-yjfrg7ge/san",
+        "verify",
+        "/tmp/a110861-tools7-yjfrg7ge/r6",
+        "100"
+      ],
+      "rc": 0,
+      "stdout": "{\"verification\":\"COMPLETE\",\"n\":6,\"verified_records\":20,\"total_records\":20,\"journal_chain\":\"dcbefeca3e7c4fbe3890aed911a0a9dcd9a542175e106cdbcb116a0e6cbc39df\",\"step_limit_seconds\":30}\n",
+      "stderr": "",
+      "wall_seconds": 0.014430336999794235
+    },
+    {
+      "command": [
+        "cppcheck",
+        "--enable=warning,performance,portability",
+        "--error-exitcode=2",
+        "--std=c17",
+        "--suppress=missingIncludeSystem",
+        "--template=gcc",
+        "-I/home/carlo/MATH/OEIS/A110861/src/.dep",
+        "-DSOURCE_SHA=\"af53135a5c41072752427cb0a6fbaf039acd9513b6955f81681e8e9d64a55c14\"",
+        "-DMAKE_SHA=\"f107b5a05d8bf6eb2993dc2ae66dee99c47aa995fc5ab781b7d6f0263597b8f7\"",
+        "-DBACKEND_SHA=\"1197e4f201d319fd6b8b7b76b55f8397793244396716e2758fcad84cee7f6bcb\"",
+        "/home/carlo/MATH/OEIS/A110861/src/a110861.c"
+      ],
+      "rc": 0,
+      "stdout": "Checking /home/carlo/MATH/OEIS/A110861/src/a110861.c ...\nChecking /home/carlo/MATH/OEIS/A110861/src/a110861.c: SOURCE_SHA=\"af53135a5c41072752427cb0a6fbaf039acd9513b6955f81681e8e9d64a55c14\";MAKE_SHA=\"f107b5a05d8bf6eb2993dc2ae66dee99c47aa995fc5ab781b7d6f0263597b8f7\";BACKEND_SHA=\"1197e4f201d319fd6b8b7b76b55f8397793244396716e2758fcad84cee7f6bcb\"...\n",
+      "stderr": "",
+      "wall_seconds": 9.993456499000331
+    },
+    {
+      "command": [
+        "clang-tidy",
+        "-checks=-clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling",
+        "/home/carlo/MATH/OEIS/A110861/src/a110861.c",
+        "--",
+        "-std=c17",
+        "-DWORDSIZE=64",
+        "-isystem",
+        "/home/carlo/MATH/OEIS/A110861/src/.dep",
+        "-DSOURCE_SHA=\"af53135a5c41072752427cb0a6fbaf039acd9513b6955f81681e8e9d64a55c14\"",
+        "-DMAKE_SHA=\"f107b5a05d8bf6eb2993dc2ae66dee99c47aa995fc5ab781b7d6f0263597b8f7\"",
+        "-DBACKEND_SHA=\"1197e4f201d319fd6b8b7b76b55f8397793244396716e2758fcad84cee7f6bcb\""
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 3.63555667799983
+    }
+  ],
+  "status": "PASS",
+  "scope": "Strict GCC/Clang; ASan+UBSan+LSan normal init/next/full/chunk/repeated checks n1,3,6 on main C unit. Static nauty uninstrumented; syscall-interposer and debugger matrix uses release binary separately."
+}

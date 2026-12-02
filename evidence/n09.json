@@ -1,0 +1,257 @@
+{
+  "status": "VALIDATED_LOCAL_N9_CURRENT_RECEIPTS_RECONCILED",
+  "checked_at_utc": "2026-11-28T16:11:59.960286+00:00",
+  "executor": "Luna / Codex, read-only checks; Carlo executed the three official operations",
+  "driver": {
+    "path": "check/forecast.py",
+    "bytes": 18149,
+    "sha256": "b529aab0bce765c3c6d26216277d1f8e5eaba041d40423cdbf59493fec22379c"
+  },
+  "inputs": [
+    {
+      "path": "runs/n09/native.json",
+      "bytes": 662,
+      "sha256": "a4e3605485beb44c36f19c154fddd9f98ab29373b904da26d5fbdeee452b12c2"
+    },
+    {
+      "path": "runs/n09/state.json",
+      "bytes": 6868,
+      "sha256": "43a84ede665ef72fd51a681ce18ac271246884b210129ae4777aeaa6c1a79b6c"
+    },
+    {
+      "path": "runs/n09/journal.tsv",
+      "bytes": 980405,
+      "sha256": "c72cd31fd7a55477777678cf97f4acebe582535512037fee835de6c098e3656a"
+    },
+    {
+      "path": "runs/n09/bind.json",
+      "bytes": 324,
+      "sha256": "c024230f3cf046f036d23cdd14c6573e38ca97ea484ed7e60361c5bbe476b87d"
+    },
+    {
+      "path": "runs/n09/codes.bin",
+      "bytes": 321920,
+      "sha256": "b1a0383d5196d8ba2412bc8fa9aa1d6e1c0491593f4cea28a5e20c5f3692fbd3"
+    },
+    {
+      "path": "runs/n09/indep.json",
+      "bytes": 953,
+      "sha256": "822c880f3d8efc071b6b41bbb92bde56f8feb8f5cbc19c71ea898c5c97c0635b"
+    },
+    {
+      "path": "runs/n09/plan.json",
+      "bytes": 87,
+      "sha256": "73631177508d6efd43c672777230595156e170a814230871c938b086dd35340f"
+    },
+    {
+      "path": "runs/n09/units.bin",
+      "bytes": 1789440,
+      "sha256": "b284dbefdf82036115ae0482c17a5b2a38fa988fc820f4492e33bb59b71e9705"
+    },
+    {
+      "path": "runs/n09/valid.json",
+      "bytes": 1004,
+      "sha256": "4388ec0f6647fdf478cfc59a062becf1e02fb1b1c685dfbea14b49a4d85704a0"
+    },
+    {
+      "path": "runs/n09/audit.tsv",
+      "bytes": 626,
+      "sha256": "6ddfa0c5fab6782769f9c8bcf0e82fff9268187cedd057d1c0dbfff7adccb639"
+    },
+    {
+      "path": "runs/n09/result.json",
+      "bytes": 274,
+      "sha256": "4c9043189cefc937e0c0c29c3c255ac7d37ab86b7df2cfc71363188fe010260c"
+    },
+    {
+      "path": "runs/ops/000001/call.json",
+      "bytes": 387,
+      "sha256": "ba9d9b361454d33311661c34fa1925ff0a1e01a79aed425352185e278bcafa51"
+    },
+    {
+      "path": "runs/ops/000001/done.json",
+      "bytes": 10530,
+      "sha256": "7959eb4ca38d674ee3e7916fff4bf6b7c2b78aa551ec63a07139ddecddfebe5e"
+    },
+    {
+      "path": "runs/ops/000002/call.json",
+      "bytes": 387,
+      "sha256": "c0d5b79f02891de89b7ef4fbc60412cea5301a9c4108e9f4df5bc293f8348d6a"
+    },
+    {
+      "path": "runs/ops/000002/done.json",
+      "bytes": 925,
+      "sha256": "707d13dbeb24ef78287913967cf0e90ea18c21615dc911f0a48805542634a7fe"
+    },
+    {
+      "path": "runs/ops/000003/call.json",
+      "bytes": 390,
+      "sha256": "a923bd99342cc318ee66ecb40807426e032490b0eef91f8ad34765a28952ab31"
+    },
+    {
+      "path": "runs/ops/000003/done.json",
+      "bytes": 2753,
+      "sha256": "e6f26fc2a00e910dd5d9508baf654eb8bb94e677002d43d23e57a0ed3ffa5a44"
+    },
+    {
+      "path": "src/a110861.c",
+      "bytes": 59421,
+      "sha256": "af53135a5c41072752427cb0a6fbaf039acd9513b6955f81681e8e9d64a55c14"
+    },
+    {
+      "path": "src/Makefile",
+      "bytes": 1637,
+      "sha256": "f107b5a05d8bf6eb2993dc2ae66dee99c47aa995fc5ab781b7d6f0263597b8f7"
+    },
+    {
+      "path": "src/a110861",
+      "bytes": 375872,
+      "sha256": "381043ebd1fcf851930a750c9a97ca97ced41068832c11b0cc7383e0b87db719"
+    },
+    {
+      "path": "runbooks/config.json",
+      "bytes": 4848,
+      "sha256": "b323c86763ec9b0db781b9ee292b26bd98b7e8d6f236b1bb96970a691b1ec1be"
+    },
+    {
+      "path": "runbooks/operate.py",
+      "bytes": 16688,
+      "sha256": "8e34a89ba6a7baa944f50c4ceaba70f48399d223f38903fa332f16c758ebd0b0"
+    },
+    {
+      "path": "runbooks/checkpos.py",
+      "bytes": 5493,
+      "sha256": "0a88e6f46bfce7ecab43df3fea62e5e249248467638e982bd4857f9ae2f62a35"
+    },
+    {
+      "path": "check/validate.py",
+      "bytes": 26015,
+      "sha256": "1dce9597344dd9d607bea4698638210d2b06a87d8510ee2af3ba33e5cd12a49c"
+    },
+    {
+      "path": "check/bench4.json",
+      "bytes": 2909,
+      "sha256": "1db2658a4cb555f83e7f181d1cc621dac17eb3ba784b6eb9bc3580e4a2e89a24"
+    },
+    {
+      "path": "check/bench.json",
+      "bytes": 3733,
+      "sha256": "e90eefa1091c8bd2a4a44dceef9e855c774a2baf641f279fea2a1fc3e5dc5af9"
+    },
+    {
+      "path": "runbooks/base.json",
+      "bytes": 9841,
+      "sha256": "3c58b5139e53e6c41922119d85d7c9b305d9b0096401b392dd6a7a0a38b626b4"
+    },
+    {
+      "path": "check/scale.json",
+      "bytes": 4894,
+      "sha256": "57345774851fae81c6da3beaea30847d40f580ced8bae9a502e77960c3107482"
+    },
+    {
+      "path": "data/b110861.txt",
+      "bytes": 37,
+      "sha256": "61dd7c03a95924a6b18b923b48c559184858418deb83a13814dfa58d7ee34186"
+    }
+  ],
+  "result": {
+    "status": "COMPLETE",
+    "n": 9,
+    "tried": "13249723",
+    "accepted": "1139418",
+    "ambient": "83820",
+    "self_dual": "9",
+    "formally_self_dual": "26568",
+    "a": "2515",
+    "mass": "63379954960524853651",
+    "backend_calls_completed": "13287755",
+    "expected_mass": "63379954960524853651",
+    "commits": 3495,
+    "eta": null
+  },
+  "latest_units": [
+    {
+      "uid": 0,
+      "root_weight": 1,
+      "counts": {
+        "tried": 21365,
+        "accepted": 2133,
+        "ambient": 1,
+        "self_dual": 1,
+        "formally_self_dual": 1,
+        "a": 0,
+        "mass": 34459425,
+        "backend_calls_completed": 21391
+      }
+    },
+    {
+      "uid": 1,
+      "root_weight": 3,
+      "counts": {
+        "tried": 312582,
+        "accepted": 28363,
+        "ambient": 374,
+        "self_dual": 4,
+        "formally_self_dual": 107,
+        "a": 30,
+        "mass": 47103388759777350,
+        "backend_calls_completed": 313004
+      }
+    },
+    {
+      "uid": 2,
+      "root_weight": 5,
+      "counts": {
+        "tried": 3567355,
+        "accepted": 333747,
+        "ambient": 24047,
+        "self_dual": 3,
+        "formally_self_dual": 9142,
+        "a": 782,
+        "mass": 25386493996382819300,
+        "backend_calls_completed": 3579419
+      }
+    },
+    {
+      "uid": 3,
+      "root_weight": 7,
+      "counts": {
+        "tried": 8528767,
+        "accepted": 715356,
+        "ambient": 54418,
+        "self_dual": 1,
+        "formally_self_dual": 16224,
+        "a": 1612,
+        "mass": 37286836894463527800,
+        "backend_calls_completed": 8552374
+      }
+    },
+    {
+      "uid": 4,
+      "root_weight": 9,
+      "counts": {
+        "tried": 819654,
+        "accepted": 59819,
+        "ambient": 4980,
+        "self_dual": 0,
+        "formally_self_dual": 1094,
+        "a": 91,
+        "mass": 659520680884269776,
+        "backend_calls_completed": 821567
+      }
+    }
+  ],
+  "native_journal_rows": 3495,
+  "native_positive_audit_rows": 3,
+  "independent_positive_records": 2515,
+  "independent_scope": "Independent exact positive membership/duality witnesses; no large-domain omission/inequivalence/aut-order oracle.",
+  "native_generation_seconds": 305.3910911990006,
+  "operator_wall_seconds": 307.1909403460013,
+  "operator_charged_seconds": 309,
+  "native_audit_seconds": 0.2400647280010162,
+  "independent_audit_seconds": 1.5503777310004807,
+  "native_run_logical_bytes": 3102563,
+  "canonical_bfile": "Unchanged pinned reference n1..8; native validation now reaches9, documentary value reproduced, no OEIS edit.",
+  "no_n10_execution": true,
+  "no_native_rerun": true
+}

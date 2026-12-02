@@ -1,0 +1,12 @@
+{
+  "status": "NATIVE_AUDIT_COMPLETE",
+  "generation": {
+    "plan.json": "73631177508d6efd43c672777230595156e170a814230871c938b086dd35340f",
+    "bind.json": "c024230f3cf046f036d23cdd14c6573e38ca97ea484ed7e60361c5bbe476b87d",
+    "codes.bin": "b1a0383d5196d8ba2412bc8fa9aa1d6e1c0491593f4cea28a5e20c5f3692fbd3",
+    "units.bin": "b284dbefdf82036115ae0482c17a5b2a38fa988fc820f4492e33bb59b71e9705",
+    "journal.tsv": "c72cd31fd7a55477777678cf97f4acebe582535512037fee835de6c098e3656a",
+    "result.json": "4c9043189cefc937e0c0c29c3c255ac7d37ab86b7df2cfc71363188fe010260c"
+  },
+  "audit_sha256": "6ddfa0c5fab6782769f9c8bcf0e82fff9268187cedd057d1c0dbfff7adccb639"
+}

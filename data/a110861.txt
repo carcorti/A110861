@@ -1,0 +1,8 @@
+# A110861 supporting census counters. Carlo Corti, December 2026.
+# n length ambient FSD_incl SD isodual_excl isodual_incl FSD_excl labeled_mass
+# n=9 reproduces Han (2012); n=10 is the native length-20 census.
+# FSD_excl is A110859(n). isodual_excl is A110861(n).
+# Positive catalogs validate witnesses; they do not prove negative coverage.
+9 18 83820 26568 9 2515 2524 26559 63379954960524853651
+10 20 10219448 2262420 16 40290 40306 2262404 8339787869494479328087443
+
